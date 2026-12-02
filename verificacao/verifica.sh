@@ -208,7 +208,7 @@ ok = len(cols) == int(sys.argv[2]) and all(c.get("Type") for c in cols) and not 
 marca = "(crawler)" if crawler else ""
 print(sys.argv[1] + "=" + str(len(cols)) + "col" + marca + ("" if ok else "!"))' "$t@$db" "$nesperado"
 done | tr '\n' ' ')"
-if vazio "$CRAWLER_NOSSO" && [[ "$ESQUEMA" != *"!"* ]] && ! grep -rq 'aws_glue_crawler' "$TFDIR"; then
+if vazio "$CRAWLER_NOSSO" && [[ "$ESQUEMA" != *"!"* ]] && ! grep -rq --include='*.tf' --exclude-dir=.terraform 'aws_glue_crawler' "$TFDIR"; then
   PASSA 3 "tabelas declaradas em aws_glue_catalog_table, nenhum crawler: $ESQUEMA"
 else
   FALHA 3 "crawlers:${CRAWLER_NOSSO:- nenhum} esquema: $ESQUEMA"

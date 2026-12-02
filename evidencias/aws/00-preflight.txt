@@ -1,0 +1,8 @@
+data_execucao_utc=2026-12-02T05:28:23Z
+conta=491940298003
+arn=arn:aws:iam::491940298003:user/eda262-g10-admin
+regiao=us-east-1
+workspace=prod
+aws-cli/2.43.1 Python/3.15.2 Darwin/27.0.0 source/arm64
+Terraform v1.17.2
+Python 3.15.2

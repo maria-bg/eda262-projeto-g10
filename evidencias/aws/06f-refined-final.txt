@@ -1,0 +1,57 @@
+02:41:13  job eda262-g10-job-refined ainda ocupado pela execução anterior; nova tentativa em 15 s (1/20)
+02:41:29  job eda262-g10-job-refined ainda ocupado pela execução anterior; nova tentativa em 15 s (2/20)
+02:41:45  job eda262-g10-job-refined disparado: jr_11fd8be42dcbdd00664437c7ed2d5bf4c925357e08e8d86d19fc3ab99fb1e9a5 
+02:43:52  job eda262-g10-job-refined jr_11fd8be42dcbdd00664437c7ed2d5bf4c925357e08e8d86d19fc3ab99fb1e9a5: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "completa",
+  "dias": "todos",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 292817,
+  "linhas_gravadas_neste_run": 300,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18363208.80",
+  "pedidos_somados": 219075,
+  "itens_somados": 269106,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  },
+  "job_run_id": "jr_11fd8be42dcbdd00664437c7ed2d5bf4c925357e08e8d86d19fc3ab99fb1e9a5"
+}

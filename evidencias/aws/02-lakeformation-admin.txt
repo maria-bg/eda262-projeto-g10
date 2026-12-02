@@ -1,0 +1,1 @@
+arn:aws:iam::491940298003:user/eda262-g10-admin já é administrador do Lake Formation

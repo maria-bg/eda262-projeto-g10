@@ -8,7 +8,7 @@
 | Entrega | Parte 2 (AV2), branch `main`, tag `av2-entrega` |
 | Região / workspace | `us-east-1` / `prod` |
 
-**De onde vêm os números.** Os números marcados como *medido local* saem de `parte-2/local/validar_local.py`, que roda os **mesmos scripts Glue** (`parte-2/terraform/scripts/*.py`) em PySpark 3.3.4 (o Spark do Glue 4.0) e o **mesmo SQL do Athena** (`parte-2/sql/*.sql`) em DuckDB, sobre a massa determinística de `parte-2/scripts/gerar_dados.py` (seed 42). Cada número é conferido contra a verdade que o gerador calcula **antes** de sujar os dados (16/16 PASSA em `evidencias/local/00-resumo-validacao-local.md`). Os números *medido AWS* são preenchidos por `parte-2/scripts/atualizar_numeros_aws.py` a partir de `evidencias/aws/`, gravado pelo `parte-2/executar-tudo-e-coletar-evidencias.sh`. Onde ainda aparece `[PENDENTE MEDIÇÃO AWS]`, a execução na conta ainda não aconteceu.
+**De onde vêm os números.** Os números marcados como *medido local* saem de `parte-2/local/validar_local.py`, que roda os **mesmos scripts Glue** (`parte-2/terraform/scripts/*.py`) em PySpark 3.3.4 (o Spark do Glue 4.0) e o **mesmo SQL do Athena** (`parte-2/sql/*.sql`) em DuckDB, sobre a massa determinística de `parte-2/scripts/gerar_dados.py` (seed 42), conferindo cada número contra a verdade do gerador (17/17 PASSA em `evidencias/local/00-resumo-validacao-local.md`). Os números *medido AWS* vêm da execução real do `parte-2/executar-tudo-e-coletar-evidencias.sh` em 02/12/2026, numa conta AWS nova (a conta da disciplina estava fora do ar), com **13/13 PASSA no `verifica.sh` e destroy sem recurso órfão** (`evidencias/aws/RESUMO.md`). Nessa conta os buckets ganharam o sufixo `-298003`, porque os nomes do guia ainda pertencem à conta antiga; contagens, limpeza, backfill e resposta foram idênticos aos locais.
 
 ---
 
@@ -116,15 +116,15 @@ O Parquet deixa o Athena ler só as colunas da consulta: a pergunta na trusted u
 
 | Consulta (mesma pergunta, mesma resposta) | Perfil / workgroup | Estimativa local (rodapé + colunas lidas) | **Medido AWS (DataScannedInBytes)** | Meta |
 |---|---|---|---|---|
-| `pergunta_raw.sql` (limpa o CSV em SQL) | engenharia | 28.909.935 B | <!--aws:bytes_raw-->[PENDENTE MEDIÇÃO AWS]<!--/aws--> | linha de base |
-| `pergunta_trusted.sql` | analista | 900.501 B | <!--aws:bytes_trusted-->[PENDENTE MEDIÇÃO AWS]<!--/aws--> | **≤ 3.145.728 B (3 MiB)** |
-| `pergunta_refined.sql` | negocio | 53.092 B | <!--aws:bytes_refined-->[PENDENTE MEDIÇÃO AWS]<!--/aws--> | **≤ 131.072 B (128 KiB)** |
+| `pergunta_raw.sql` (limpa o CSV em SQL) | engenharia | 28.909.935 B | <!--aws:bytes_raw-->**28.909.935 B** (US$ 0,00014455)<!--/aws--> | linha de base |
+| `pergunta_trusted.sql` | analista | 900.501 B | <!--aws:bytes_trusted-->**821.149 B** (US$ 0,00005243)<!--/aws--> | **≤ 3.145.728 B (3 MiB)** |
+| `pergunta_refined.sql` | negocio | 53.092 B | <!--aws:bytes_refined-->**6.764 B** (US$ 0,00005243)<!--/aws--> | **≤ 131.072 B (128 KiB)** |
 
 - **Como a meta foi escolhida.** O limite superior é ler os 30 arquivos inteiros do período: 2.625.699 B na trusted e 69.203 B na refined (medido local). As metas ficam acima desse pior caso, então passam mesmo se o Athena contar arquivo inteiro, e ainda assim ficam 9x (trusted) e 220x (refined) abaixo da raw.
-- **Redução medida.** raw → trusted **32,1x** (local) / <!--aws:reducao_trusted-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->x (AWS); raw → refined **544,5x** (local) / <!--aws:reducao_refined-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->x (AWS).
+- **Redução medida.** raw → trusted **32,1x** (local) / <!--aws:reducao_trusted-->**35,2**<!--/aws-->x (AWS); raw → refined **544,5x** (local) / <!--aws:reducao_refined-->**4.274,1**<!--/aws-->x (AWS).
 - **Custo em dólar.** Athena cobra US$ 5,00 por TB com mínimo de 10 MB por consulta: a pergunta na refined custa **US$ 0,0000524** (o mínimo); na raw, US$ 0,000145. Com 1.000 consultas por dia, refined = US$ 0,05/dia; raw = US$ 0,14/dia, e a diferença cresce linearmente com o histórico, porque a raw não tem poda por data do pedido.
 - **Teto por workgroup** (`bytes_scanned_cutoff_per_query`, `enforce = true`): negocio **10 MiB** (o mínimo do Athena), analista 100 MiB, engenharia 1 GiB. Um analista de negócio não consegue disparar uma varredura cara por engano.
-- Execução medida na AWS em <!--aws:data_execucao-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->; tempo do motor na refined: <!--aws:tempo_refined_ms-->[PENDENTE MEDIÇÃO AWS]<!--/aws--> ms.
+- Execução medida na AWS em <!--aws:data_execucao-->**2026-12-02T05:28:23Z** (conta ...8003)<!--/aws-->; tempo do motor na refined: <!--aws:tempo_refined_ms-->**735**<!--/aws--> ms.
 
 ## D10 · Idempotência
 
@@ -137,7 +137,7 @@ O Parquet deixa o Athena ler só as colunas da consulta: a pergunta na trusted u
 | Refined completa | 300 linhas | **300** (mesma resposta) |
 | **Antiprova** com `MODO=append` | 291.400 | **582.800** (duplicou tudo) |
 
-Na AWS o `verifica.sh` compara os relatórios das duas últimas execuções gravados pelo próprio job em `s3://eda262-g10-artefatos/relatorios/` e, com `--reexecutar`, roda o pipeline inteiro de novo e compara o retrato no Athena antes e depois. Resultado AWS: <!--aws:verifica-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->.
+Na AWS o `verifica.sh` compara os relatórios das duas últimas execuções gravados pelo próprio job em `s3://eda262-g10-artefatos/relatorios/` e, com `--reexecutar`, roda o pipeline inteiro de novo e compara o retrato no Athena antes e depois. Resultado AWS: <!--aws:verifica-->**13 PASSA, 0 FALHA** em `evidencias/aws/08-verifica.txt`<!--/aws-->.
 
 ## D11 · Janela de atraso
 
@@ -178,8 +178,8 @@ Cada perfil só usa o próprio workgroup (política IAM restrita ao ARN do workg
 - **Módulo** `parte-2/terraform/modules/lake-farmacia`, chamado por `parte-2/terraform/main.tf`. **Schema declarado** em `aws_glue_catalog_table` (9, 11 e 7 colunas com comentário), **nenhum crawler**.
 - **Backend remoto** S3 (`eda262-g10-terraform-state`, versionado e criptografado) + DynamoDB (`eda262-g10-terraform-locks`), criados pelo `bootstrap/`. Configuração por `backend.hcl` (fora do Git).
 - **Workspace obrigatório**: o `output "workspace"` tem `precondition` que recusa `default`. `prod` usa os nomes exatos do guia; `dev` acrescenta `-dev`.
-- **Destroy limpo**: `force_destroy = true` em todos os buckets (inclusive o de state) e nos workgroups; `terraform destroy` + `verifica.sh --pos-destroy` procuram qualquer bucket, database, job, crawler, workgroup, papel, política ou registro do Lake Formation com prefixo `eda262-g10-`. Resultado AWS: <!--aws:pos_destroy-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->.
-- **Nomes e tags**: prefixo `eda262-g10-` e buckets `eda262-g10-lake-{raw,trusted,refined}`; `default_tags` no provider põem `turma = eda262`, `grupo = g10`, `projeto = engenharia-de-dados` em todo recurso que aceita tag. `sufixo_bucket` (vazio por padrão) só existe para conta alternativa onde o nome global já pertence a outra conta. Recursos criados no apply: <!--aws:recursos_apply-->[PENDENTE MEDIÇÃO AWS]<!--/aws-->.
+- **Destroy limpo**: `force_destroy = true` em todos os buckets (inclusive o de state) e nos workgroups; `terraform destroy` + `verifica.sh --pos-destroy` procuram qualquer bucket, database, job, crawler, workgroup, papel, política ou registro do Lake Formation com prefixo `eda262-g10-`. Resultado AWS: <!--aws:pos_destroy-->**PASSA**, `09-verifica-pos-destroy.txt`; `10-verifica-pos-destroy-com-bootstrap.txt`<!--/aws-->.
+- **Nomes e tags**: prefixo `eda262-g10-` e buckets `eda262-g10-lake-{raw,trusted,refined}`; `default_tags` no provider põem `turma = eda262`, `grupo = g10`, `projeto = engenharia-de-dados` em todo recurso que aceita tag. `sufixo_bucket` (vazio por padrão) só existe para conta alternativa onde o nome global já pertence a outra conta. Recursos criados no apply: <!--aws:recursos_apply-->**63** (`evidencias/aws/04-terraform-apply.txt`)<!--/aws-->.
 - **Testes do IaC sem AWS**: `terraform fmt`, `terraform validate` e 6 testes `terraform test` com provider simulado (nomes, sufixo, SQL com data fixa, matriz do Lake Formation, validações) passam.
 - **Custo do Glue**: 2 workers G.1X, timeout 15 min, sem retry; o pipeline completo do orquestrador são 8 execuções.
 

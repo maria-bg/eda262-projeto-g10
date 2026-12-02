@@ -35,12 +35,22 @@ print(json.dumps(dado, ensure_ascii=False) if isinstance(dado, (dict, list)) els
 }
 
 rodar_job() {
-  local job="$1" argumentos="${2:-}" run estado
-  if [[ -n "$argumentos" ]]; then
-    run="$(aws glue start-job-run --job-name "$job" --arguments "$argumentos" --query JobRunId --output text)" || return 1
-  else
-    run="$(aws glue start-job-run --job-name "$job" --query JobRunId --output text)" || return 1
-  fi
+  local job="$1" argumentos="${2:-}" run estado saida tentativa
+  for tentativa in $(seq 1 20); do
+    if [[ -n "$argumentos" ]]; then
+      saida="$(aws glue start-job-run --job-name "$job" --arguments "$argumentos" --query JobRunId --output text 2>&1)" && break
+    else
+      saida="$(aws glue start-job-run --job-name "$job" --query JobRunId --output text 2>&1)" && break
+    fi
+    if [[ "$saida" == *ConcurrentRunsExceeded* && "$tentativa" -lt 20 ]]; then
+      log "job $job ainda ocupado pela execução anterior; nova tentativa em 15 s ($tentativa/20)"
+      sleep 15
+    else
+      echo "$saida" >&2
+      return 1
+    fi
+  done
+  run="$saida"
   [[ -n "${RUN_IDS_ARQUIVO:-}" ]] && echo "$job $run" >>"$RUN_IDS_ARQUIVO"
   log "job $job disparado: $run ${argumentos}"
   while :; do

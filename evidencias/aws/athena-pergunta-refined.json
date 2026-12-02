@@ -1,0 +1,42 @@
+{
+    "QueryExecution": {
+        "QueryExecutionId": "286bb461-5bd0-4ef6-b1a8-376415e0cb78",
+        "Query": "SELECT categoria,\n       CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,\n       SUM(pedidos) AS pedidos_30d,\n       CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido\nFROM eda262_g10_farmacia_refined.receita_categoria_dia\nWHERE dt BETWEEN '2026-11-01' AND '2026-11-30'\nGROUP BY categoria\nORDER BY receita_30d DESC",
+        "StatementType": "DML",
+        "ResultConfiguration": {
+            "OutputLocation": "s3://eda262-g10-athena-results-298003/negocio/286bb461-5bd0-4ef6-b1a8-376415e0cb78.csv",
+            "EncryptionConfiguration": {
+                "EncryptionOption": "SSE_S3"
+            }
+        },
+        "ResultReuseConfiguration": {
+            "ResultReuseByAgeConfiguration": {
+                "Enabled": false
+            }
+        },
+        "QueryExecutionContext": {},
+        "Status": {
+            "State": "SUCCEEDED",
+            "SubmissionDateTime": "2026-12-02T02:45:26.241000-03:00",
+            "CompletionDateTime": "2026-12-02T02:45:27.157000-03:00"
+        },
+        "Statistics": {
+            "EngineExecutionTimeInMillis": 735,
+            "DataScannedInBytes": 6764,
+            "TotalExecutionTimeInMillis": 916,
+            "QueryQueueTimeInMillis": 91,
+            "ServicePreProcessingTimeInMillis": 56,
+            "QueryPlanningTimeInMillis": 350,
+            "ServiceProcessingTimeInMillis": 34,
+            "ResultReuseInformation": {
+                "ReusedPreviousResult": false
+            }
+        },
+        "WorkGroup": "eda262-g10-wg-negocio",
+        "EngineVersion": {
+            "SelectedEngineVersion": "Athena engine version 3",
+            "EffectiveEngineVersion": "Athena engine version 3"
+        },
+        "SubstatementType": "SELECT"
+    }
+}

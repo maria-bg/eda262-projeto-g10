@@ -1,0 +1,106 @@
+02:38:34  foto das partições ANTES do backfill de dt=2026-11-20
+02:38:39  job eda262-g10-job-trusted disparado: jr_07c6475de280af444fafe017fb4cffef6c1bc149efe321befd79418ba64bd7dc {"--DIAS":"2026-11-20"}
+02:39:59  job eda262-g10-job-trusted jr_07c6475de280af444fafe017fb4cffef6c1bc149efe321befd79418ba64bd7dc: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 0,
+  "duplicatas_removidas": 28,
+  "linhas_gravadas_neste_run": 5594,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 292817,
+  "itens_distintos_na_tabela": 292817,
+  "pedidos_distintos_na_tabela": 124389,
+  "valor_total_itens": "19984773.30",
+  "itens_cancelados": 23711,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9911,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1621564.50",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_07c6475de280af444fafe017fb4cffef6c1bc149efe321befd79418ba64bd7dc"
+}
+02:40:03  job eda262-g10-job-refined disparado: jr_2b2c85970f4e63c509d2efe99f87dd1b0a462ef6fce48e52cb0a699392cf903e {"--DIAS":"2026-11-20"}
+02:41:07  job eda262-g10-job-refined jr_2b2c85970f4e63c509d2efe99f87dd1b0a462ef6fce48e52cb0a699392cf903e: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 5594,
+  "linhas_gravadas_neste_run": 5,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18363208.80",
+  "pedidos_somados": 219075,
+  "itens_somados": 269106,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  },
+  "job_run_id": "jr_2b2c85970f4e63c509d2efe99f87dd1b0a462ef6fce48e52cb0a699392cf903e"
+}
+trusted: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+refined: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+trusted dt=2026-11-20: 5594 -> 5594 linhas; outras partições com contagem alterada: 0
+BACKFILL OK

@@ -1,0 +1,5 @@
+
+== 13. destroy limpo (nenhum recurso órfão)
+PASSA  [13]  nenhum bucket, database, job, crawler, workgroup, papel, política ou registro do Lake Formation eda262-g10- sobrou na conta 491940298003
+
+RESULTADO: 1 PASSA | 0 FALHA   (região us-east-1, 2026-12-02T05:46:55Z)

@@ -1,0 +1,150 @@
+aws_dynamodb_table.locks: Refreshing state... [id=eda262-g10-terraform-locks]
+aws_s3_bucket.state: Refreshing state... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket_versioning.state: Refreshing state... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket_public_access_block.state: Refreshing state... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket_server_side_encryption_configuration.state: Refreshing state... [id=eda262-g10-terraform-state-298003]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_dynamodb_table.locks will be destroyed
+  - resource "aws_dynamodb_table" "locks" {
+      - arn                         = "arn:aws:dynamodb:us-east-1:491940298003:table/eda262-g10-terraform-locks" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "LockID" -> null
+      - id                          = "eda262-g10-terraform-locks" -> null
+      - name                        = "eda262-g10-terraform-locks" -> null
+      - read_capacity               = 0 -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "grupo"   = "g10"
+          - "projeto" = "engenharia-de-dados"
+          - "turma"   = "eda262"
+        } -> null
+      - write_capacity              = 0 -> null
+        # (3 unchanged attributes hidden)
+
+      - attribute {
+          - name = "LockID" -> null
+          - type = "S" -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = false -> null
+          - recovery_period_in_days = 0 -> null
+        }
+
+      - ttl {
+          - enabled        = false -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_s3_bucket.state will be destroyed
+  - resource "aws_s3_bucket" "state" {
+      - arn                         = "arn:aws:s3:::eda262-g10-terraform-state-298003" -> null
+      - bucket                      = "eda262-g10-terraform-state-298003" -> null
+      - bucket_domain_name          = "eda262-g10-terraform-state-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-terraform-state-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-terraform-state-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "grupo"   = "g10"
+          - "projeto" = "engenharia-de-dados"
+          - "turma"   = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.state will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "state" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-terraform-state-298003" -> null
+      - id                      = "eda262-g10-terraform-state-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.state will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+      - bucket                = "eda262-g10-terraform-state-298003" -> null
+      - id                    = "eda262-g10-terraform-state-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.state will be destroyed
+  - resource "aws_s3_bucket_versioning" "state" {
+      - bucket                = "eda262-g10-terraform-state-298003" -> null
+      - id                    = "eda262-g10-terraform-state-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - status     = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 0 to add, 0 to change, 5 to destroy.
+
+Changes to Outputs:
+  - lock_table   = "eda262-g10-terraform-locks" -> null
+  - region       = "us-east-1" -> null
+  - state_bucket = "eda262-g10-terraform-state-298003" -> null
+aws_s3_bucket_public_access_block.state: Destroying... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket_versioning.state: Destroying... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket_server_side_encryption_configuration.state: Destroying... [id=eda262-g10-terraform-state-298003]
+aws_dynamodb_table.locks: Destroying... [id=eda262-g10-terraform-locks]
+aws_s3_bucket_versioning.state: Destruction complete after 0s
+aws_s3_bucket_public_access_block.state: Destruction complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.state: Destruction complete after 1s
+aws_s3_bucket.state: Destroying... [id=eda262-g10-terraform-state-298003]
+aws_s3_bucket.state: Destruction complete after 1s
+aws_dynamodb_table.locks: Destruction complete after 7s
+
+Destroy complete! Resources: 5 destroyed.

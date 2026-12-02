@@ -1,0 +1,10 @@
+02:29:23  gerando o raw determinístico (seed 42, referência 2026-11-30)
+raw: 63 arquivos, 305645 linhas, 28909935 bytes em /Users/claudio/Code/me/school/eda262-projeto-g10/parte-2/dados/raw
+trusted esperada: 292817 itens
+02:29:26  enviando para s3://eda262-g10-lake-raw-298003/itens_pedido/ (dt = dia de chegada)
+Total Objects: 63
+   Total Size: 28909935
+esperado: Total Objects: 63 | Total Size: 28909935 | linhas: 305645
+lote atrasado dentro da janela: pedidos de 2026-11-27 chegando em 2026-11-30
+lote atrasado fora da janela:   pedidos de 2026-11-20 chegando em 2026-11-30 (só o backfill recupera)
+arquivo reenviado:              2026-11-15 chegando de novo em 2026-11-16

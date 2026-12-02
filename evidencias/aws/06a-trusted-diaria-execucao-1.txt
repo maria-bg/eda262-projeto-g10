@@ -1,0 +1,46 @@
+02:29:38  job eda262-g10-job-trusted disparado: jr_50e284399560b32b29a4f5507e9b7fe9e459f76212f2b83507ba8db67607e5e3 
+02:31:29  job eda262-g10-job-trusted jr_50e284399560b32b29a4f5507e9b7fe9e459f76212f2b83507ba8db67607e5e3: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "diaria",
+  "dias": "todos",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 1429,
+  "duplicatas_removidas": 6096,
+  "linhas_gravadas_neste_run": 291400,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 291400,
+  "itens_distintos_na_tabela": 291400,
+  "pedidos_distintos_na_tabela": 123791,
+  "valor_total_itens": "19888091.40",
+  "itens_cancelados": 23614,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9871,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1614826.20",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_50e284399560b32b29a4f5507e9b7fe9e459f76212f2b83507ba8db67607e5e3"
+}

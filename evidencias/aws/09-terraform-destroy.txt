@@ -1,0 +1,2360 @@
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+module.lake_farmacia.data.aws_caller_identity.atual: Reading...
+module.lake_farmacia.aws_iam_role.lakeformation: Refreshing state... [id=eda262-g10-lakeformation]
+module.lake_farmacia.aws_iam_role.glue_job: Refreshing state... [id=eda262-g10-glue-job]
+module.lake_farmacia.aws_s3_bucket.camada["refined"]: Refreshing state... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_s3_bucket.camada["trusted"]: Refreshing state... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_s3_bucket.camada["raw"]: Refreshing state... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_s3_bucket.camada["artefatos"]: Refreshing state... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_s3_bucket.camada["athena_results"]: Refreshing state... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.data.aws_caller_identity.atual: Read complete after 0s [id=491940298003]
+module.lake_farmacia.aws_iam_role.perfil["analista"]: Refreshing state... [id=eda262-g10-analista]
+module.lake_farmacia.aws_iam_role.perfil["negocio"]: Refreshing state... [id=eda262-g10-negocio]
+module.lake_farmacia.aws_iam_role.perfil["engenharia"]: Refreshing state... [id=eda262-g10-engenharia]
+module.lake_farmacia.aws_iam_role_policy_attachment.glue_service: Refreshing state... [id=eda262-g10-glue-job-20261202052902906900000001]
+module.lake_farmacia.aws_iam_role_policy.lakeformation: Refreshing state... [id=eda262-g10-lakeformation:camadas]
+module.lake_farmacia.aws_iam_role_policy.glue_buckets: Refreshing state... [id=eda262-g10-glue-job:camadas]
+module.lake_farmacia.aws_s3_object.script["refined_receita_categoria.py"]: Refreshing state... [id=scripts/refined_receita_categoria.py]
+module.lake_farmacia.aws_glue_catalog_database.camada["raw"]: Refreshing state... [id=491940298003:eda262_g10_farmacia_raw]
+module.lake_farmacia.aws_s3_object.script["trusted_itens_pedido.py"]: Refreshing state... [id=scripts/trusted_itens_pedido.py]
+module.lake_farmacia.aws_glue_catalog_database.camada["trusted"]: Refreshing state... [id=491940298003:eda262_g10_farmacia_trusted]
+module.lake_farmacia.aws_athena_workgroup.perfil["analista"]: Refreshing state... [id=eda262-g10-wg-analista]
+module.lake_farmacia.aws_glue_catalog_database.camada["refined"]: Refreshing state... [id=491940298003:eda262_g10_farmacia_refined]
+module.lake_farmacia.aws_athena_workgroup.perfil["engenharia"]: Refreshing state... [id=eda262-g10-wg-engenharia]
+module.lake_farmacia.aws_athena_workgroup.perfil["negocio"]: Refreshing state... [id=eda262-g10-wg-negocio]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["artefatos"]: Refreshing state... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["raw"]: Refreshing state... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["refined"]: Refreshing state... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["trusted"]: Refreshing state... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["athena_results"]: Refreshing state... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["trusted"]: Refreshing state... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["athena_results"]: Refreshing state... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["raw"]: Refreshing state... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["refined"]: Refreshing state... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["artefatos"]: Refreshing state... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_glue_job.refined: Refreshing state... [id=eda262-g10-job-refined]
+module.lake_farmacia.aws_glue_job.trusted: Refreshing state... [id=eda262-g10-job-trusted]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_raw"]: Refreshing state... [id=c4eecdd3-134c-4350-9f36-05090775e73d]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_refined"]: Refreshing state... [id=f45da22e-2332-45d2-9b18-015154598a14]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["trusted"]: Refreshing state... [id=4e294e79-a14e-daf3-0912-ce28fe0fdffd]
+module.lake_farmacia.aws_iam_policy.consumo["analista"]: Refreshing state... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_trusted"]: Refreshing state... [id=b72630b0-f292-49bf-8914-63c711285157]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["raw"]: Refreshing state... [id=cbf32db2-ddcf-5472-ee05-c15eafa6519b]
+module.lake_farmacia.aws_iam_policy.consumo["engenharia"]: Refreshing state... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["refined"]: Refreshing state... [id=c65b8c33-92bc-645b-8fc8-833eb5d2fd80]
+module.lake_farmacia.aws_iam_policy.consumo["negocio"]: Refreshing state... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio]
+module.lake_farmacia.aws_glue_catalog_table.raw: Refreshing state... [id=491940298003:eda262_g10_farmacia_raw:itens_pedido]
+module.lake_farmacia.aws_lakeformation_resource.camada["raw"]: Refreshing state... [id=arn:aws:s3:::eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_glue_catalog_table.refined: Refreshing state... [id=491940298003:eda262_g10_farmacia_refined:receita_categoria_dia]
+module.lake_farmacia.aws_lakeformation_resource.camada["refined"]: Refreshing state... [id=arn:aws:s3:::eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_lakeformation_resource.camada["trusted"]: Refreshing state... [id=arn:aws:s3:::eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_glue_catalog_table.trusted: Refreshing state... [id=491940298003:eda262_g10_farmacia_trusted:itens_pedido]
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["analista"]: Refreshing state... [id=eda262-g10-analista-20261202052907681800000003]
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["engenharia"]: Refreshing state... [id=eda262-g10-engenharia-20261202052907659000000002]
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["negocio"]: Refreshing state... [id=eda262-g10-negocio-20261202052907685000000004]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-refined"]: Refreshing state... [id=1294704620]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-trusted"]: Refreshing state... [id=1673064852]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-trusted"]: Refreshing state... [id=2374923199]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-refined"]: Refreshing state... [id=2736594375]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-raw"]: Refreshing state... [id=625561092]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["negocio-refined"]: Refreshing state... [id=3825265333]
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["negocio"]: Refreshing state... [id=1159015252]
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["analista"]: Refreshing state... [id=4072016172]
+module.lake_farmacia.aws_lakeformation_permissions.analista_trusted: Refreshing state... [id=2944104536]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["trusted"]: Refreshing state... [id=4160030559]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["raw"]: Refreshing state... [id=2381062332]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["refined"]: Refreshing state... [id=1677036152]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_raw"] will be destroyed
+  - resource "aws_athena_named_query" "pergunta" {
+      - database    = "eda262_g10_farmacia_raw" -> null
+      - description = "Mesma pergunta limpando o CSV bruto em SQL (linha de base de custo)." -> null
+      - id          = "c4eecdd3-134c-4350-9f36-05090775e73d" -> null
+      - name        = "eda262-g10-pergunta-raw" -> null
+      - query       = <<-EOT
+            WITH tipado AS (
+              SELECT trim(item_id) AS item_id,
+                     trim(pedido_id) AS pedido_id,
+                     lower(trim(categoria)) AS categoria,
+                     lower(trim(status_pagamento)) AS status_pagamento,
+                     CASE WHEN regexp_like(trim(quantidade), '^-?[0-9]+$')
+                          THEN CAST(trim(quantidade) AS INTEGER) END AS quantidade,
+                     CASE WHEN regexp_like(replace(trim(preco_unitario), ',', '.'), '^-?[0-9]+([.][0-9]{1,2})?$')
+                          THEN CAST(replace(trim(preco_unitario), ',', '.') AS DECIMAL(10,2)) END AS preco_unitario,
+                     CASE WHEN regexp_like(trim(data_pedido), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN trim(data_pedido)
+                          WHEN regexp_like(trim(data_pedido), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$')
+                          THEN concat(substr(trim(data_pedido), 7, 4), '-', substr(trim(data_pedido), 4, 2), '-', substr(trim(data_pedido), 1, 2))
+                     END AS data_pedido,
+                     dt AS dt_chegada
+              FROM eda262_g10_farmacia_raw.itens_pedido
+            ),
+            validos AS (
+              SELECT *, row_number() OVER (PARTITION BY item_id ORDER BY dt_chegada) AS ordem
+              FROM tipado
+              WHERE quantidade > 0 AND preco_unitario > 0 AND data_pedido IS NOT NULL
+                AND status_pagamento IN ('pago', 'pendente', 'cancelado')
+            )
+            SELECT categoria,
+                   CAST(SUM(quantidade * preco_unitario) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(quantidade * preco_unitario) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM validos
+            WHERE ordem = 1
+              AND data_pedido BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT -> null
+      - workgroup   = "eda262-g10-wg-engenharia" -> null
+    }
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_refined"] will be destroyed
+  - resource "aws_athena_named_query" "pergunta" {
+      - database    = "eda262_g10_farmacia_refined" -> null
+      - description = "Pergunta de negócio na refined (meta 131072 bytes)." -> null
+      - id          = "f45da22e-2332-45d2-9b18-015154598a14" -> null
+      - name        = "eda262-g10-pergunta-refined" -> null
+      - query       = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,
+                   SUM(pedidos) AS pedidos_30d,
+                   CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_refined.receita_categoria_dia
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT -> null
+      - workgroup   = "eda262-g10-wg-negocio" -> null
+    }
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_trusted"] will be destroyed
+  - resource "aws_athena_named_query" "pergunta" {
+      - database    = "eda262_g10_farmacia_trusted" -> null
+      - description = "Mesma pergunta calculada na trusted (meta 3145728 bytes)." -> null
+      - id          = "b72630b0-f292-49bf-8914-63c711285157" -> null
+      - name        = "eda262-g10-pergunta-trusted" -> null
+      - query       = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(valor_item) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(valor_item) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_trusted.itens_pedido
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT -> null
+      - workgroup   = "eda262-g10-wg-analista" -> null
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["analista"] will be destroyed
+  - resource "aws_athena_workgroup" "perfil" {
+      - arn           = "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-analista" -> null
+      - description   = "Workgroup do perfil analista; teto de 104857600 bytes por consulta." -> null
+      - force_destroy = true -> null
+      - id            = "eda262-g10-wg-analista" -> null
+      - name          = "eda262-g10-wg-analista" -> null
+      - state         = "ENABLED" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+
+      - configuration {
+          - bytes_scanned_cutoff_per_query     = 104857600 -> null
+          - enforce_workgroup_configuration    = true -> null
+          - publish_cloudwatch_metrics_enabled = true -> null
+          - requester_pays_enabled             = false -> null
+            # (1 unchanged attribute hidden)
+
+          - engine_version {
+              - effective_engine_version = "Athena engine version 3" -> null
+              - selected_engine_version  = "Athena engine version 3" -> null
+            }
+
+          - result_configuration {
+              - output_location       = "s3://eda262-g10-athena-results-298003/analista/" -> null
+                # (1 unchanged attribute hidden)
+
+              - encryption_configuration {
+                  - encryption_option = "SSE_S3" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["engenharia"] will be destroyed
+  - resource "aws_athena_workgroup" "perfil" {
+      - arn           = "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-engenharia" -> null
+      - description   = "Workgroup do perfil engenharia; teto de 1073741824 bytes por consulta." -> null
+      - force_destroy = true -> null
+      - id            = "eda262-g10-wg-engenharia" -> null
+      - name          = "eda262-g10-wg-engenharia" -> null
+      - state         = "ENABLED" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+
+      - configuration {
+          - bytes_scanned_cutoff_per_query     = 1073741824 -> null
+          - enforce_workgroup_configuration    = true -> null
+          - publish_cloudwatch_metrics_enabled = true -> null
+          - requester_pays_enabled             = false -> null
+            # (1 unchanged attribute hidden)
+
+          - engine_version {
+              - effective_engine_version = "Athena engine version 3" -> null
+              - selected_engine_version  = "Athena engine version 3" -> null
+            }
+
+          - result_configuration {
+              - output_location       = "s3://eda262-g10-athena-results-298003/engenharia/" -> null
+                # (1 unchanged attribute hidden)
+
+              - encryption_configuration {
+                  - encryption_option = "SSE_S3" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["negocio"] will be destroyed
+  - resource "aws_athena_workgroup" "perfil" {
+      - arn           = "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-negocio" -> null
+      - description   = "Workgroup do perfil negocio; teto de 10485760 bytes por consulta." -> null
+      - force_destroy = true -> null
+      - id            = "eda262-g10-wg-negocio" -> null
+      - name          = "eda262-g10-wg-negocio" -> null
+      - state         = "ENABLED" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+
+      - configuration {
+          - bytes_scanned_cutoff_per_query     = 10485760 -> null
+          - enforce_workgroup_configuration    = true -> null
+          - publish_cloudwatch_metrics_enabled = true -> null
+          - requester_pays_enabled             = false -> null
+            # (1 unchanged attribute hidden)
+
+          - engine_version {
+              - effective_engine_version = "Athena engine version 3" -> null
+              - selected_engine_version  = "Athena engine version 3" -> null
+            }
+
+          - result_configuration {
+              - output_location       = "s3://eda262-g10-athena-results-298003/negocio/" -> null
+                # (1 unchanged attribute hidden)
+
+              - encryption_configuration {
+                  - encryption_option = "SSE_S3" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["raw"] will be destroyed
+  - resource "aws_glue_catalog_database" "camada" {
+      - arn          = "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_raw" -> null
+      - catalog_id   = "491940298003" -> null
+      - description  = "Camada raw do lake da farmácia online (grupo eda262-g10)." -> null
+      - id           = "491940298003:eda262_g10_farmacia_raw" -> null
+      - location_uri = "s3://eda262-g10-lake-raw-298003/" -> null
+      - name         = "eda262_g10_farmacia_raw" -> null
+      - parameters   = {} -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["refined"] will be destroyed
+  - resource "aws_glue_catalog_database" "camada" {
+      - arn          = "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_refined" -> null
+      - catalog_id   = "491940298003" -> null
+      - description  = "Camada refined do lake da farmácia online (grupo eda262-g10)." -> null
+      - id           = "491940298003:eda262_g10_farmacia_refined" -> null
+      - location_uri = "s3://eda262-g10-lake-refined-298003/" -> null
+      - name         = "eda262_g10_farmacia_refined" -> null
+      - parameters   = {} -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["trusted"] will be destroyed
+  - resource "aws_glue_catalog_database" "camada" {
+      - arn          = "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_trusted" -> null
+      - catalog_id   = "491940298003" -> null
+      - description  = "Camada trusted do lake da farmácia online (grupo eda262-g10)." -> null
+      - id           = "491940298003:eda262_g10_farmacia_trusted" -> null
+      - location_uri = "s3://eda262-g10-lake-trusted-298003/" -> null
+      - name         = "eda262_g10_farmacia_trusted" -> null
+      - parameters   = {} -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.raw will be destroyed
+  - resource "aws_glue_catalog_table" "raw" {
+      - arn                = "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_raw/itens_pedido" -> null
+      - catalog_id         = "491940298003" -> null
+      - database_name      = "eda262_g10_farmacia_raw" -> null
+      - description        = "Itens de pedido exatamente como o export mandou (CSV). dt = dia em que o arquivo chegou." -> null
+      - id                 = "491940298003:eda262_g10_farmacia_raw:itens_pedido" -> null
+      - name               = "itens_pedido" -> null
+      - parameters         = {
+          - "classification"              = "csv"
+          - "grao"                        = "uma linha por linha de arquivo recebido (pode repetir item)"
+          - "projection.dt.format"        = "yyyy-MM-dd"
+          - "projection.dt.interval"      = "1"
+          - "projection.dt.interval.unit" = "DAYS"
+          - "projection.dt.range"         = "2026-09-01,2026-12-31"
+          - "projection.dt.type"          = "date"
+          - "projection.enabled"          = "true"
+          - "skip.header.line.count"      = "1"
+          - "storage.location.template"   = "s3://eda262-g10-lake-raw-298003/itens_pedido/dt=${dt}/"
+        } -> null
+      - retention          = 0 -> null
+      - table_type         = "EXTERNAL_TABLE" -> null
+        # (3 unchanged attributes hidden)
+
+      - partition_keys {
+          - comment = "Dia de chegada do arquivo na raw (AAAA-MM-DD)." -> null
+          - name    = "dt" -> null
+          - type    = "string" -> null
+        }
+
+      - storage_descriptor {
+          - additional_locations      = [] -> null
+          - bucket_columns            = [] -> null
+          - compressed                = false -> null
+          - input_format              = "org.apache.hadoop.mapred.TextInputFormat" -> null
+          - location                  = "s3://eda262-g10-lake-raw-298003/itens_pedido/" -> null
+          - number_of_buckets         = 0 -> null
+          - output_format             = "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat" -> null
+          - parameters                = {} -> null
+          - stored_as_sub_directories = false -> null
+
+          - columns {
+              - comment    = "Identificador do pedido, como veio do export." -> null
+              - name       = "pedido_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Identificador do item, chave de deduplicação." -> null
+              - name       = "item_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Nome do produto; pode vir como a string null." -> null
+              - name       = "produto_nome" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Categoria com caixa e espaços inconsistentes." -> null
+              - name       = "categoria" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Texto: pode vir 0, negativo, vazio ou por extenso." -> null
+              - name       = "quantidade" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Texto: pode vir com vírgula decimal, vazio ou <= 0." -> null
+              - name       = "preco_unitario" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Texto: AAAA-MM-DD ou DD/MM/AAAA." -> null
+              - name       = "data_pedido" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "pago, pendente ou cancelado, com caixa inconsistente." -> null
+              - name       = "status_pagamento" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Identificador do cliente (dado pessoal)." -> null
+              - name       = "cliente_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+
+          - ser_de_info {
+              - name                  = "OpenCSVSerde" -> null
+              - parameters            = {
+                  - "escapeChar"    = "\\"
+                  - "quoteChar"     = "\""
+                  - "separatorChar" = ","
+                } -> null
+              - serialization_library = "org.apache.hadoop.hive.serde2.OpenCSVSerde" -> null
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.refined will be destroyed
+  - resource "aws_glue_catalog_table" "refined" {
+      - arn                = "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_refined/receita_categoria_dia" -> null
+      - catalog_id         = "491940298003" -> null
+      - database_name      = "eda262_g10_farmacia_refined" -> null
+      - description        = "Receita sem cancelados e pedidos distintos por categoria e dia do pedido, sem identificador de cliente. Responde: receita e ticket médio por pedido por categoria nos últimos 30 dias (SUM(receita)/SUM(pedidos))." -> null
+      - id                 = "491940298003:eda262_g10_farmacia_refined:receita_categoria_dia" -> null
+      - name               = "receita_categoria_dia" -> null
+      - parameters         = {
+          - "atualizacao"                 = "A cada execução do job refined após a carga trusted; backfill reprocessa só os dias pedidos."
+          - "classification"              = "parquet"
+          - "data_referencia"             = "2026-11-30"
+          - "dono"                        = "Engenharia de Dados do Grupo 10"
+          - "grao"                        = "uma linha por categoria e dia do pedido"
+          - "meta_bytes_pergunta"         = "131072"
+          - "parquet.compression"         = "SNAPPY"
+          - "projection.dt.format"        = "yyyy-MM-dd"
+          - "projection.dt.interval"      = "1"
+          - "projection.dt.interval.unit" = "DAYS"
+          - "projection.dt.range"         = "2026-09-01,2026-12-31"
+          - "projection.dt.type"          = "date"
+          - "projection.enabled"          = "true"
+          - "storage.location.template"   = "s3://eda262-g10-lake-refined-298003/receita_categoria_dia/dt=${dt}/"
+        } -> null
+      - retention          = 0 -> null
+      - table_type         = "EXTERNAL_TABLE" -> null
+        # (3 unchanged attributes hidden)
+
+      - partition_keys {
+          - comment = "Data do pedido (AAAA-MM-DD)." -> null
+          - name    = "dt" -> null
+          - type    = "string" -> null
+        }
+
+      - storage_descriptor {
+          - additional_locations      = [] -> null
+          - bucket_columns            = [] -> null
+          - compressed                = false -> null
+          - input_format              = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat" -> null
+          - location                  = "s3://eda262-g10-lake-refined-298003/receita_categoria_dia/" -> null
+          - number_of_buckets         = 0 -> null
+          - output_format             = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat" -> null
+          - parameters                = {} -> null
+          - stored_as_sub_directories = false -> null
+
+          - columns {
+              - comment    = "Categoria normalizada do produto." -> null
+              - name       = "categoria" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Soma de valor_item dos pedidos não cancelados (pago + pendente), em BRL." -> null
+              - name       = "receita" -> null
+              - parameters = {} -> null
+              - type       = "decimal(14,2)" -> null
+            }
+          - columns {
+              - comment    = "Pedidos distintos não cancelados com ao menos um item da categoria no dia; somável entre dias porque cada pedido tem uma única data." -> null
+              - name       = "pedidos" -> null
+              - parameters = {} -> null
+              - type       = "bigint" -> null
+            }
+          - columns {
+              - comment    = "Itens de pedido não cancelados." -> null
+              - name       = "itens" -> null
+              - parameters = {} -> null
+              - type       = "bigint" -> null
+            }
+          - columns {
+              - comment    = "Soma de quantidade dos itens não cancelados." -> null
+              - name       = "unidades" -> null
+              - parameters = {} -> null
+              - type       = "bigint" -> null
+            }
+          - columns {
+              - comment    = "Pedidos distintos cancelados com item da categoria no dia (fora da receita)." -> null
+              - name       = "pedidos_cancelados" -> null
+              - parameters = {} -> null
+              - type       = "bigint" -> null
+            }
+          - columns {
+              - comment    = "Valor dos itens cancelados, excluído da receita, em BRL." -> null
+              - name       = "receita_cancelada" -> null
+              - parameters = {} -> null
+              - type       = "decimal(14,2)" -> null
+            }
+
+          - ser_de_info {
+                name                  = null
+              - parameters            = {} -> null
+              - serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe" -> null
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.trusted will be destroyed
+  - resource "aws_glue_catalog_table" "trusted" {
+      - arn                = "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_trusted/itens_pedido" -> null
+      - catalog_id         = "491940298003" -> null
+      - database_name      = "eda262_g10_farmacia_trusted" -> null
+      - description        = "Uma linha por item de pedido, limpa, tipada e deduplicada por item_id. dt = data do pedido." -> null
+      - id                 = "491940298003:eda262_g10_farmacia_trusted:itens_pedido" -> null
+      - name               = "itens_pedido" -> null
+      - parameters         = {
+          - "chave"                       = "item_id"
+          - "classification"              = "parquet"
+          - "grao"                        = "um item de pedido"
+          - "janela_atraso_dias"          = "3"
+          - "parquet.compression"         = "SNAPPY"
+          - "projection.dt.format"        = "yyyy-MM-dd"
+          - "projection.dt.interval"      = "1"
+          - "projection.dt.interval.unit" = "DAYS"
+          - "projection.dt.range"         = "2026-09-01,2026-12-31"
+          - "projection.dt.type"          = "date"
+          - "projection.enabled"          = "true"
+          - "storage.location.template"   = "s3://eda262-g10-lake-trusted-298003/itens_pedido/dt=${dt}/"
+        } -> null
+      - retention          = 0 -> null
+      - table_type         = "EXTERNAL_TABLE" -> null
+        # (3 unchanged attributes hidden)
+
+      - partition_keys {
+          - comment = "Data do pedido (AAAA-MM-DD), chave de partição." -> null
+          - name    = "dt" -> null
+          - type    = "string" -> null
+        }
+
+      - storage_descriptor {
+          - additional_locations      = [] -> null
+          - bucket_columns            = [] -> null
+          - compressed                = false -> null
+          - input_format              = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat" -> null
+          - location                  = "s3://eda262-g10-lake-trusted-298003/itens_pedido/" -> null
+          - number_of_buckets         = 0 -> null
+          - output_format             = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat" -> null
+          - parameters                = {} -> null
+          - stored_as_sub_directories = false -> null
+
+          - columns {
+              - comment    = "Identificador do pedido." -> null
+              - name       = "pedido_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Identificador do item; chave única da tabela." -> null
+              - name       = "item_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Nome do produto; NULL quando o export trouxe a string null." -> null
+              - name       = "produto_nome" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Categoria normalizada com lower(trim()): medicamentos, higiene, dermocosmeticos, vitaminas, equipamentos." -> null
+              - name       = "categoria" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Unidades do item; sempre > 0." -> null
+              - name       = "quantidade" -> null
+              - parameters = {} -> null
+              - type       = "int" -> null
+            }
+          - columns {
+              - comment    = "Preço unitário em BRL; vírgula convertida, sempre > 0." -> null
+              - name       = "preco_unitario" -> null
+              - parameters = {} -> null
+              - type       = "decimal(10,2)" -> null
+            }
+          - columns {
+              - comment    = "quantidade x preco_unitario, em BRL." -> null
+              - name       = "valor_item" -> null
+              - parameters = {} -> null
+              - type       = "decimal(12,2)" -> null
+            }
+          - columns {
+              - comment    = "Data do pedido; DD/MM/AAAA convertida para AAAA-MM-DD." -> null
+              - name       = "data_pedido" -> null
+              - parameters = {} -> null
+              - type       = "date" -> null
+            }
+          - columns {
+              - comment    = "pago, pendente ou cancelado (minúsculo)." -> null
+              - name       = "status_pagamento" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Identificador do cliente; oculto para o perfil analista." -> null
+              - name       = "cliente_id" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+          - columns {
+              - comment    = "Dia em que o arquivo chegou na raw (linhagem e janela de atraso)." -> null
+              - name       = "dt_chegada" -> null
+              - parameters = {} -> null
+              - type       = "string" -> null
+            }
+
+          - ser_de_info {
+                name                  = null
+              - parameters            = {} -> null
+              - serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe" -> null
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_job.refined will be destroyed
+  - resource "aws_glue_job" "refined" {
+      - arn                       = "arn:aws:glue:us-east-1:491940298003:job/eda262-g10-job-refined" -> null
+      - connections               = [] -> null
+      - default_arguments         = {
+          - "--BUCKET_ARTEFATOS"    = "eda262-g10-artefatos-298003"
+          - "--BUCKET_REFINED"      = "eda262-g10-lake-refined-298003"
+          - "--BUCKET_TRUSTED"      = "eda262-g10-lake-trusted-298003"
+          - "--DATA_REFERENCIA"     = "2026-11-30"
+          - "--DIAS"                = "todos"
+          - "--TempDir"             = "s3://eda262-g10-artefatos-298003/temp/"
+          - "--job-bookmark-option" = "job-bookmark-disable"
+          - "--job-language"        = "python"
+        } -> null
+      - description               = "trusted -> refined: receita e pedidos por categoria e dia, sem identificadores." -> null
+      - glue_version              = "4.0" -> null
+      - id                        = "eda262-g10-job-refined" -> null
+      - job_run_queuing_enabled   = false -> null
+      - max_capacity              = 2 -> null
+      - max_retries               = 0 -> null
+      - name                      = "eda262-g10-job-refined" -> null
+      - non_overridable_arguments = {} -> null
+      - number_of_workers         = 2 -> null
+      - role_arn                  = "arn:aws:iam::491940298003:role/eda262-g10-glue-job" -> null
+      - tags                      = {} -> null
+      - tags_all                  = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - timeout                   = 15 -> null
+      - worker_type               = "G.1X" -> null
+        # (3 unchanged attributes hidden)
+
+      - command {
+          - name            = "glueetl" -> null
+          - python_version  = "3" -> null
+          - script_location = "s3://eda262-g10-artefatos-298003/scripts/refined_receita_categoria.py" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - execution_property {
+          - max_concurrent_runs = 1 -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_job.trusted will be destroyed
+  - resource "aws_glue_job" "trusted" {
+      - arn                       = "arn:aws:glue:us-east-1:491940298003:job/eda262-g10-job-trusted" -> null
+      - connections               = [] -> null
+      - default_arguments         = {
+          - "--BUCKET_ARTEFATOS"    = "eda262-g10-artefatos-298003"
+          - "--BUCKET_RAW"          = "eda262-g10-lake-raw-298003"
+          - "--BUCKET_TRUSTED"      = "eda262-g10-lake-trusted-298003"
+          - "--CHAVE"               = "item_id"
+          - "--DIAS"                = "todos"
+          - "--JANELA"              = "3"
+          - "--MODO"                = "sobrescrever"
+          - "--TempDir"             = "s3://eda262-g10-artefatos-298003/temp/"
+          - "--job-bookmark-option" = "job-bookmark-disable"
+          - "--job-language"        = "python"
+        } -> null
+      - description               = "raw (CSV) -> trusted (Parquet): limpeza, janela de atraso, dedup por item_id, overwrite dinâmico por dt." -> null
+      - glue_version              = "4.0" -> null
+      - id                        = "eda262-g10-job-trusted" -> null
+      - job_run_queuing_enabled   = false -> null
+      - max_capacity              = 2 -> null
+      - max_retries               = 0 -> null
+      - name                      = "eda262-g10-job-trusted" -> null
+      - non_overridable_arguments = {} -> null
+      - number_of_workers         = 2 -> null
+      - role_arn                  = "arn:aws:iam::491940298003:role/eda262-g10-glue-job" -> null
+      - tags                      = {} -> null
+      - tags_all                  = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - timeout                   = 15 -> null
+      - worker_type               = "G.1X" -> null
+        # (3 unchanged attributes hidden)
+
+      - command {
+          - name            = "glueetl" -> null
+          - python_version  = "3" -> null
+          - script_location = "s3://eda262-g10-artefatos-298003/scripts/trusted_itens_pedido.py" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - execution_property {
+          - max_concurrent_runs = 1 -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["analista"] will be destroyed
+  - resource "aws_iam_policy" "consumo" {
+      - arn              = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista" -> null
+      - attachment_count = 1 -> null
+      - id               = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista" -> null
+      - name             = "eda262-g10-consumo-analista" -> null
+      - path             = "/" -> null
+      - policy           = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "athena:StartQueryExecution",
+                          - "athena:GetQueryExecution",
+                          - "athena:GetQueryResults",
+                          - "athena:StopQueryExecution",
+                          - "athena:GetWorkGroup",
+                          - "athena:ListNamedQueries",
+                          - "athena:GetNamedQuery",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-analista",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "glue:GetDatabase",
+                          - "glue:GetDatabases",
+                          - "glue:GetTable",
+                          - "glue:GetTables",
+                          - "glue:GetPartition",
+                          - "glue:GetPartitions",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:glue:us-east-1:491940298003:catalog",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_raw",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_refined",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_trusted",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_raw/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_refined/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_trusted/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "lakeformation:GetDataAccess",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:AbortMultipartUpload",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003/analista/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetBucketLocation",
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - policy_id        = "ANPAXFCPNHUJ74H6GD2BJ" -> null
+      - tags             = {} -> null
+      - tags_all         = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["engenharia"] will be destroyed
+  - resource "aws_iam_policy" "consumo" {
+      - arn              = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia" -> null
+      - attachment_count = 1 -> null
+      - id               = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia" -> null
+      - name             = "eda262-g10-consumo-engenharia" -> null
+      - path             = "/" -> null
+      - policy           = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "athena:StartQueryExecution",
+                          - "athena:GetQueryExecution",
+                          - "athena:GetQueryResults",
+                          - "athena:StopQueryExecution",
+                          - "athena:GetWorkGroup",
+                          - "athena:ListNamedQueries",
+                          - "athena:GetNamedQuery",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-engenharia",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "glue:GetDatabase",
+                          - "glue:GetDatabases",
+                          - "glue:GetTable",
+                          - "glue:GetTables",
+                          - "glue:GetPartition",
+                          - "glue:GetPartitions",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:glue:us-east-1:491940298003:catalog",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_raw",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_refined",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_trusted",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_raw/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_refined/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_trusted/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "lakeformation:GetDataAccess",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:AbortMultipartUpload",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003/engenharia/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetBucketLocation",
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - policy_id        = "ANPAXFCPNHUJU6MNS6NPD" -> null
+      - tags             = {} -> null
+      - tags_all         = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["negocio"] will be destroyed
+  - resource "aws_iam_policy" "consumo" {
+      - arn              = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio" -> null
+      - attachment_count = 1 -> null
+      - id               = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio" -> null
+      - name             = "eda262-g10-consumo-negocio" -> null
+      - path             = "/" -> null
+      - policy           = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "athena:StartQueryExecution",
+                          - "athena:GetQueryExecution",
+                          - "athena:GetQueryResults",
+                          - "athena:StopQueryExecution",
+                          - "athena:GetWorkGroup",
+                          - "athena:ListNamedQueries",
+                          - "athena:GetNamedQuery",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:athena:us-east-1:491940298003:workgroup/eda262-g10-wg-negocio",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "glue:GetDatabase",
+                          - "glue:GetDatabases",
+                          - "glue:GetTable",
+                          - "glue:GetTables",
+                          - "glue:GetPartition",
+                          - "glue:GetPartitions",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:glue:us-east-1:491940298003:catalog",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_raw",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_refined",
+                          - "arn:aws:glue:us-east-1:491940298003:database/eda262_g10_farmacia_trusted",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_raw/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_refined/*",
+                          - "arn:aws:glue:us-east-1:491940298003:table/eda262_g10_farmacia_trusted/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "lakeformation:GetDataAccess",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:AbortMultipartUpload",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003/negocio/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetBucketLocation",
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-athena-results-298003",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - policy_id        = "ANPAXFCPNHUJQ7S5K77VA" -> null
+      - tags             = {} -> null
+      - tags_all         = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role.glue_job will be destroyed
+  - resource "aws_iam_role" "glue_job" {
+      - arn                   = "arn:aws:iam::491940298003:role/eda262-g10-glue-job" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "glue.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-02T05:29:01Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eda262-g10-glue-job" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eda262-g10-glue-job" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - unique_id             = "AROAXFCPNHUJ75TUAWJSF" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "camadas" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:ListBucket",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eda262-g10-lake-raw-298003",
+                              - "arn:aws:s3:::eda262-g10-lake-raw-298003/*",
+                            ]
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                              - "s3:DeleteObject",
+                              - "s3:ListBucket",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eda262-g10-lake-trusted-298003",
+                              - "arn:aws:s3:::eda262-g10-lake-trusted-298003/*",
+                              - "arn:aws:s3:::eda262-g10-lake-refined-298003",
+                              - "arn:aws:s3:::eda262-g10-lake-refined-298003/*",
+                              - "arn:aws:s3:::eda262-g10-artefatos-298003",
+                              - "arn:aws:s3:::eda262-g10-artefatos-298003/*",
+                            ]
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_role.lakeformation will be destroyed
+  - resource "aws_iam_role" "lakeformation" {
+      - arn                   = "arn:aws:iam::491940298003:role/eda262-g10-lakeformation" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lakeformation.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-02T05:29:01Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eda262-g10-lakeformation" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eda262-g10-lakeformation" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - unique_id             = "AROAXFCPNHUJZZNTNCTDD" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "camadas" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eda262-g10-lake-raw-298003/*",
+                              - "arn:aws:s3:::eda262-g10-lake-refined-298003/*",
+                              - "arn:aws:s3:::eda262-g10-lake-trusted-298003/*",
+                            ]
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eda262-g10-lake-raw-298003",
+                              - "arn:aws:s3:::eda262-g10-lake-refined-298003",
+                              - "arn:aws:s3:::eda262-g10-lake-trusted-298003",
+                            ]
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["analista"] will be destroyed
+  - resource "aws_iam_role" "perfil" {
+      - arn                   = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-02T05:29:01Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eda262-g10-analista" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eda262-g10-analista" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - unique_id             = "AROAXFCPNHUJ7SN7AWOJE" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["engenharia"] will be destroyed
+  - resource "aws_iam_role" "perfil" {
+      - arn                   = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-02T05:29:01Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eda262-g10-engenharia" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eda262-g10-engenharia" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - unique_id             = "AROAXFCPNHUJSH2GCMPRB" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["negocio"] will be destroyed
+  - resource "aws_iam_role" "perfil" {
+      - arn                   = "arn:aws:iam::491940298003:role/eda262-g10-negocio" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-02T05:29:01Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eda262-g10-negocio" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eda262-g10-negocio" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+      - unique_id             = "AROAXFCPNHUJWMJWPK7HK" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy.glue_buckets will be destroyed
+  - resource "aws_iam_role_policy" "glue_buckets" {
+      - id          = "eda262-g10-glue-job:camadas" -> null
+      - name        = "camadas" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-lake-raw-298003",
+                          - "arn:aws:s3:::eda262-g10-lake-raw-298003/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:DeleteObject",
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-lake-trusted-298003",
+                          - "arn:aws:s3:::eda262-g10-lake-trusted-298003/*",
+                          - "arn:aws:s3:::eda262-g10-lake-refined-298003",
+                          - "arn:aws:s3:::eda262-g10-lake-refined-298003/*",
+                          - "arn:aws:s3:::eda262-g10-artefatos-298003",
+                          - "arn:aws:s3:::eda262-g10-artefatos-298003/*",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "eda262-g10-glue-job" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy.lakeformation will be destroyed
+  - resource "aws_iam_role_policy" "lakeformation" {
+      - id          = "eda262-g10-lakeformation:camadas" -> null
+      - name        = "camadas" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-lake-raw-298003/*",
+                          - "arn:aws:s3:::eda262-g10-lake-refined-298003/*",
+                          - "arn:aws:s3:::eda262-g10-lake-trusted-298003/*",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eda262-g10-lake-raw-298003",
+                          - "arn:aws:s3:::eda262-g10-lake-refined-298003",
+                          - "arn:aws:s3:::eda262-g10-lake-trusted-298003",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "eda262-g10-lakeformation" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.glue_service will be destroyed
+  - resource "aws_iam_role_policy_attachment" "glue_service" {
+      - id         = "eda262-g10-glue-job-20261202052902906900000001" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole" -> null
+      - role       = "eda262-g10-glue-job" -> null
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["analista"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "perfil" {
+      - id         = "eda262-g10-analista-20261202052907681800000003" -> null
+      - policy_arn = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista" -> null
+      - role       = "eda262-g10-analista" -> null
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["engenharia"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "perfil" {
+      - id         = "eda262-g10-engenharia-20261202052907659000000002" -> null
+      - policy_arn = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia" -> null
+      - role       = "eda262-g10-engenharia" -> null
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["negocio"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "perfil" {
+      - id         = "eda262-g10-negocio-20261202052907685000000004" -> null
+      - policy_arn = "arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio" -> null
+      - role       = "eda262-g10-negocio" -> null
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.analista_trusted will be destroyed
+  - resource "aws_lakeformation_permissions" "analista_trusted" {
+      - catalog_resource              = false -> null
+      - id                            = "2944104536" -> null
+      - permissions                   = [
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+
+      - table_with_columns {
+          - catalog_id            = "491940298003" -> null
+          - column_names          = [] -> null
+          - database_name         = "eda262_g10_farmacia_trusted" -> null
+          - excluded_column_names = [
+              - "cliente_id",
+            ] -> null
+          - name                  = "itens_pedido" -> null
+          - wildcard              = true -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-refined"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "1294704620" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_refined" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-trusted"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "1673064852" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_trusted" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-raw"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "625561092" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_raw" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-refined"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "2736594375" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_refined" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-trusted"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "2374923199" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_trusted" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["negocio-refined"] will be destroyed
+  - resource "aws_lakeformation_permissions" "descreve_banco" {
+      - catalog_resource              = false -> null
+      - id                            = "3825265333" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-negocio" -> null
+
+      - database {
+          - catalog_id = "491940298003" -> null
+          - name       = "eda262_g10_farmacia_refined" -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["raw"] will be destroyed
+  - resource "aws_lakeformation_permissions" "engenharia" {
+      - catalog_resource              = false -> null
+      - id                            = "2381062332" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - table {
+          - catalog_id    = "491940298003" -> null
+          - database_name = "eda262_g10_farmacia_raw" -> null
+          - name          = "itens_pedido" -> null
+          - wildcard      = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["refined"] will be destroyed
+  - resource "aws_lakeformation_permissions" "engenharia" {
+      - catalog_resource              = false -> null
+      - id                            = "1677036152" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - table {
+          - catalog_id    = "491940298003" -> null
+          - database_name = "eda262_g10_farmacia_refined" -> null
+          - name          = "receita_categoria_dia" -> null
+          - wildcard      = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["trusted"] will be destroyed
+  - resource "aws_lakeformation_permissions" "engenharia" {
+      - catalog_resource              = false -> null
+      - id                            = "4160030559" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+
+      - table {
+          - catalog_id    = "491940298003" -> null
+          - database_name = "eda262_g10_farmacia_trusted" -> null
+          - name          = "itens_pedido" -> null
+          - wildcard      = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.le_refined["analista"] will be destroyed
+  - resource "aws_lakeformation_permissions" "le_refined" {
+      - catalog_resource              = false -> null
+      - id                            = "4072016172" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+
+      - table {
+          - catalog_id    = "491940298003" -> null
+          - database_name = "eda262_g10_farmacia_refined" -> null
+          - name          = "receita_categoria_dia" -> null
+          - wildcard      = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.le_refined["negocio"] will be destroyed
+  - resource "aws_lakeformation_permissions" "le_refined" {
+      - catalog_resource              = false -> null
+      - id                            = "1159015252" -> null
+      - permissions                   = [
+          - "DESCRIBE",
+          - "SELECT",
+        ] -> null
+      - permissions_with_grant_option = [] -> null
+      - principal                     = "arn:aws:iam::491940298003:role/eda262-g10-negocio" -> null
+
+      - table {
+          - catalog_id    = "491940298003" -> null
+          - database_name = "eda262_g10_farmacia_refined" -> null
+          - name          = "receita_categoria_dia" -> null
+          - wildcard      = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["raw"] will be destroyed
+  - resource "aws_lakeformation_resource" "camada" {
+      - arn                   = "arn:aws:s3:::eda262-g10-lake-raw-298003" -> null
+      - hybrid_access_enabled = false -> null
+      - id                    = "arn:aws:s3:::eda262-g10-lake-raw-298003" -> null
+      - role_arn              = "arn:aws:iam::491940298003:role/eda262-g10-lakeformation" -> null
+      - with_federation       = false -> null
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["refined"] will be destroyed
+  - resource "aws_lakeformation_resource" "camada" {
+      - arn                   = "arn:aws:s3:::eda262-g10-lake-refined-298003" -> null
+      - hybrid_access_enabled = false -> null
+      - id                    = "arn:aws:s3:::eda262-g10-lake-refined-298003" -> null
+      - role_arn              = "arn:aws:iam::491940298003:role/eda262-g10-lakeformation" -> null
+      - with_federation       = false -> null
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["trusted"] will be destroyed
+  - resource "aws_lakeformation_resource" "camada" {
+      - arn                   = "arn:aws:s3:::eda262-g10-lake-trusted-298003" -> null
+      - hybrid_access_enabled = false -> null
+      - id                    = "arn:aws:s3:::eda262-g10-lake-trusted-298003" -> null
+      - role_arn              = "arn:aws:iam::491940298003:role/eda262-g10-lakeformation" -> null
+      - with_federation       = false -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["artefatos"] will be destroyed
+  - resource "aws_s3_bucket" "camada" {
+      - arn                         = "arn:aws:s3:::eda262-g10-artefatos-298003" -> null
+      - bucket                      = "eda262-g10-artefatos-298003" -> null
+      - bucket_domain_name          = "eda262-g10-artefatos-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-artefatos-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-artefatos-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["athena_results"] will be destroyed
+  - resource "aws_s3_bucket" "camada" {
+      - arn                         = "arn:aws:s3:::eda262-g10-athena-results-298003" -> null
+      - bucket                      = "eda262-g10-athena-results-298003" -> null
+      - bucket_domain_name          = "eda262-g10-athena-results-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-athena-results-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-athena-results-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["raw"] will be destroyed
+  - resource "aws_s3_bucket" "camada" {
+      - arn                         = "arn:aws:s3:::eda262-g10-lake-raw-298003" -> null
+      - bucket                      = "eda262-g10-lake-raw-298003" -> null
+      - bucket_domain_name          = "eda262-g10-lake-raw-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-lake-raw-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-lake-raw-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["refined"] will be destroyed
+  - resource "aws_s3_bucket" "camada" {
+      - arn                         = "arn:aws:s3:::eda262-g10-lake-refined-298003" -> null
+      - bucket                      = "eda262-g10-lake-refined-298003" -> null
+      - bucket_domain_name          = "eda262-g10-lake-refined-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-lake-refined-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-lake-refined-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["trusted"] will be destroyed
+  - resource "aws_s3_bucket" "camada" {
+      - arn                         = "arn:aws:s3:::eda262-g10-lake-trusted-298003" -> null
+      - bucket                      = "eda262-g10-lake-trusted-298003" -> null
+      - bucket_domain_name          = "eda262-g10-lake-trusted-298003.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "eda262-g10-lake-trusted-298003.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "eda262-g10-lake-trusted-298003" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "482d4860560c27323b69f805c32bc4b0b27a634253705d13a0b7fafdebebcaad" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["artefatos"] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "camada" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-artefatos-298003" -> null
+      - id                      = "eda262-g10-artefatos-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["athena_results"] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "camada" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-athena-results-298003" -> null
+      - id                      = "eda262-g10-athena-results-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["raw"] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "camada" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-lake-raw-298003" -> null
+      - id                      = "eda262-g10-lake-raw-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["refined"] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "camada" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-lake-refined-298003" -> null
+      - id                      = "eda262-g10-lake-refined-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["trusted"] will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "camada" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eda262-g10-lake-trusted-298003" -> null
+      - id                      = "eda262-g10-lake-trusted-298003" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["artefatos"] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      - bucket                = "eda262-g10-artefatos-298003" -> null
+      - id                    = "eda262-g10-artefatos-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["athena_results"] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      - bucket                = "eda262-g10-athena-results-298003" -> null
+      - id                    = "eda262-g10-athena-results-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["raw"] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      - bucket                = "eda262-g10-lake-raw-298003" -> null
+      - id                    = "eda262-g10-lake-raw-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["refined"] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      - bucket                = "eda262-g10-lake-refined-298003" -> null
+      - id                    = "eda262-g10-lake-refined-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["trusted"] will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      - bucket                = "eda262-g10-lake-trusted-298003" -> null
+      - id                    = "eda262-g10-lake-trusted-298003" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_object.script["refined_receita_categoria.py"] will be destroyed
+  - resource "aws_s3_object" "script" {
+      - arn                           = "arn:aws:s3:::eda262-g10-artefatos-298003/scripts/refined_receita_categoria.py" -> null
+      - bucket                        = "eda262-g10-artefatos-298003" -> null
+      - bucket_key_enabled            = false -> null
+      - content_type                  = "application/octet-stream" -> null
+      - etag                          = "4ee88d196f2509469fbe3c380250b776" -> null
+      - force_destroy                 = false -> null
+      - id                            = "scripts/refined_receita_categoria.py" -> null
+      - key                           = "scripts/refined_receita_categoria.py" -> null
+      - metadata                      = {} -> null
+      - server_side_encryption        = "AES256" -> null
+      - source                        = "./scripts/refined_receita_categoria.py" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.aws_s3_object.script["trusted_itens_pedido.py"] will be destroyed
+  - resource "aws_s3_object" "script" {
+      - arn                           = "arn:aws:s3:::eda262-g10-artefatos-298003/scripts/trusted_itens_pedido.py" -> null
+      - bucket                        = "eda262-g10-artefatos-298003" -> null
+      - bucket_key_enabled            = false -> null
+      - content_type                  = "application/octet-stream" -> null
+      - etag                          = "ee34282c564bcb48374daeb968b858b1" -> null
+      - force_destroy                 = false -> null
+      - id                            = "scripts/trusted_itens_pedido.py" -> null
+      - key                           = "scripts/trusted_itens_pedido.py" -> null
+      - metadata                      = {} -> null
+      - server_side_encryption        = "AES256" -> null
+      - source                        = "./scripts/trusted_itens_pedido.py" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "ambiente" = "prod"
+          - "cenario"  = "farmacia-online"
+          - "grupo"    = "g10"
+          - "projeto"  = "engenharia-de-dados"
+          - "turma"    = "eda262"
+        } -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["raw"] will be destroyed
+  - resource "terraform_data" "revoga_iam_allowed_principals" {
+      - id     = "cbf32db2-ddcf-5472-ee05-c15eafa6519b" -> null
+      - input  = "eda262_g10_farmacia_raw" -> null
+      - output = "eda262_g10_farmacia_raw" -> null
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["refined"] will be destroyed
+  - resource "terraform_data" "revoga_iam_allowed_principals" {
+      - id     = "c65b8c33-92bc-645b-8fc8-833eb5d2fd80" -> null
+      - input  = "eda262_g10_farmacia_refined" -> null
+      - output = "eda262_g10_farmacia_refined" -> null
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["trusted"] will be destroyed
+  - resource "terraform_data" "revoga_iam_allowed_principals" {
+      - id     = "4e294e79-a14e-daf3-0912-ce28fe0fdffd" -> null
+      - input  = "eda262_g10_farmacia_trusted" -> null
+      - output = "eda262_g10_farmacia_trusted" -> null
+    }
+
+Plan: 0 to add, 0 to change, 63 to destroy.
+
+Changes to Outputs:
+  - bucket_artefatos          = "eda262-g10-artefatos-298003" -> null
+  - bucket_athena_results     = "eda262-g10-athena-results-298003" -> null
+  - bucket_raw                = "eda262-g10-lake-raw-298003" -> null
+  - bucket_refined            = "eda262-g10-lake-refined-298003" -> null
+  - bucket_trusted            = "eda262-g10-lake-trusted-298003" -> null
+  - colunas_ocultas_analista  = [
+      - "cliente_id",
+    ] -> null
+  - consultas_athena          = {
+      - pergunta_raw     = <<-EOT
+            WITH tipado AS (
+              SELECT trim(item_id) AS item_id,
+                     trim(pedido_id) AS pedido_id,
+                     lower(trim(categoria)) AS categoria,
+                     lower(trim(status_pagamento)) AS status_pagamento,
+                     CASE WHEN regexp_like(trim(quantidade), '^-?[0-9]+$')
+                          THEN CAST(trim(quantidade) AS INTEGER) END AS quantidade,
+                     CASE WHEN regexp_like(replace(trim(preco_unitario), ',', '.'), '^-?[0-9]+([.][0-9]{1,2})?$')
+                          THEN CAST(replace(trim(preco_unitario), ',', '.') AS DECIMAL(10,2)) END AS preco_unitario,
+                     CASE WHEN regexp_like(trim(data_pedido), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN trim(data_pedido)
+                          WHEN regexp_like(trim(data_pedido), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$')
+                          THEN concat(substr(trim(data_pedido), 7, 4), '-', substr(trim(data_pedido), 4, 2), '-', substr(trim(data_pedido), 1, 2))
+                     END AS data_pedido,
+                     dt AS dt_chegada
+              FROM eda262_g10_farmacia_raw.itens_pedido
+            ),
+            validos AS (
+              SELECT *, row_number() OVER (PARTITION BY item_id ORDER BY dt_chegada) AS ordem
+              FROM tipado
+              WHERE quantidade > 0 AND preco_unitario > 0 AND data_pedido IS NOT NULL
+                AND status_pagamento IN ('pago', 'pendente', 'cancelado')
+            )
+            SELECT categoria,
+                   CAST(SUM(quantidade * preco_unitario) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(quantidade * preco_unitario) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM validos
+            WHERE ordem = 1
+              AND data_pedido BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      - pergunta_refined = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,
+                   SUM(pedidos) AS pedidos_30d,
+                   CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_refined.receita_categoria_dia
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      - pergunta_trusted = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(valor_item) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(valor_item) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_trusted.itens_pedido
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+    } -> null
+  - data_referencia           = "2026-11-30" -> null
+  - database_raw              = "eda262_g10_farmacia_raw" -> null
+  - database_refined          = "eda262_g10_farmacia_refined" -> null
+  - database_trusted          = "eda262_g10_farmacia_trusted" -> null
+  - janela_atraso_dias        = 3 -> null
+  - job_refined               = "eda262-g10-job-refined" -> null
+  - job_trusted               = "eda262-g10-job-trusted" -> null
+  - meta_bytes_refined        = 131072 -> null
+  - meta_bytes_trusted        = 3145728 -> null
+  - nomes_iam                 = {
+      - papeis    = [
+          - "eda262-g10-glue-job",
+          - "eda262-g10-lakeformation",
+          - "eda262-g10-analista",
+          - "eda262-g10-engenharia",
+          - "eda262-g10-negocio",
+        ]
+      - politicas = [
+          - "eda262-g10-consumo-analista",
+          - "eda262-g10-consumo-engenharia",
+          - "eda262-g10-consumo-negocio",
+        ]
+    } -> null
+  - papel_analista            = "arn:aws:iam::491940298003:role/eda262-g10-analista" -> null
+  - papel_engenharia          = "arn:aws:iam::491940298003:role/eda262-g10-engenharia" -> null
+  - papel_negocio             = "arn:aws:iam::491940298003:role/eda262-g10-negocio" -> null
+  - periodo_fim               = "2026-11-30" -> null
+  - periodo_inicio            = "2026-11-01" -> null
+  - permissoes_lake_formation = {
+      - analista_excluidas = [
+          - "cliente_id",
+        ]
+      - bancos             = {
+          - analista-refined   = [
+              - "DESCRIBE",
+            ]
+          - analista-trusted   = [
+              - "DESCRIBE",
+            ]
+          - engenharia-raw     = [
+              - "DESCRIBE",
+            ]
+          - engenharia-refined = [
+              - "DESCRIBE",
+            ]
+          - engenharia-trusted = [
+              - "DESCRIBE",
+            ]
+          - negocio-refined    = [
+              - "DESCRIBE",
+            ]
+        }
+      - engenharia         = {
+          - raw     = [
+              - "DESCRIBE",
+              - "SELECT",
+            ]
+          - refined = [
+              - "DESCRIBE",
+              - "SELECT",
+            ]
+          - trusted = [
+              - "DESCRIBE",
+              - "SELECT",
+            ]
+        }
+      - refined            = [
+          - "analista",
+          - "negocio",
+        ]
+    } -> null
+  - regiao                    = "us-east-1" -> null
+  - tabela_raw                = "itens_pedido" -> null
+  - tabela_refined            = "receita_categoria_dia" -> null
+  - tabela_trusted            = "itens_pedido" -> null
+  - workgroup_analista        = "eda262-g10-wg-analista" -> null
+  - workgroup_engenharia      = "eda262-g10-wg-engenharia" -> null
+  - workgroup_negocio         = "eda262-g10-wg-negocio" -> null
+  - workspace                 = "prod" -> null
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["artefatos"]: Destroying... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["negocio-refined"]: Destroying... [id=3825265333]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-refined"]: Destroying... [id=2736594375]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["refined"]: Destroying... [id=1677036152]
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["negocio"]: Destroying... [id=1159015252]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["refined"]: Destroying... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["trusted"]: Destroying... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["raw"]: Destroying... [id=2381062332]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-raw"]: Destroying... [id=625561092]
+module.lake_farmacia.aws_glue_job.trusted: Destroying... [id=eda262-g10-job-trusted]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["artefatos"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["athena_results"]: Destroying... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.aws_glue_job.trusted: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["refined"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["raw"]: Destroying... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["trusted"]: Destroying... [id=4160030559]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["trusted"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["athena_results"]: Destroying... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-raw"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["artefatos"]: Destroying... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-refined"]: Destruction complete after 1s
+module.lake_farmacia.aws_glue_job.refined: Destroying... [id=eda262-g10-job-refined]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["raw"]: Destruction complete after 1s
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_trusted"]: Destroying... [id=b72630b0-f292-49bf-8914-63c711285157]
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["negocio-refined"]: Destruction complete after 1s
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["refined"]: Destroying... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["refined"]: Destruction complete after 1s
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_raw"]: Destroying... [id=c4eecdd3-134c-4350-9f36-05090775e73d]
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["negocio"]: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["analista"]: Destroying... [id=4072016172]
+module.lake_farmacia.aws_glue_job.refined: Destruction complete after 0s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-trusted"]: Destroying... [id=2374923199]
+module.lake_farmacia.aws_lakeformation_permissions.engenharia["trusted"]: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_permissions.analista_trusted: Destroying... [id=2944104536]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["artefatos"]: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-refined"]: Destroying... [id=1294704620]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["refined"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["negocio"]: Destroying... [id=eda262-g10-negocio-20261202052907685000000004]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["athena_results"]: Destruction complete after 1s
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_refined"]: Destroying... [id=f45da22e-2332-45d2-9b18-015154598a14]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["athena_results"]: Destruction complete after 1s
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["analista"]: Destroying... [id=eda262-g10-analista-20261202052907681800000003]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_trusted"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["trusted"]: Destroying... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_raw"]: Destruction complete after 0s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-trusted"]: Destroying... [id=1673064852]
+module.lake_farmacia.aws_s3_bucket_public_access_block.camada["raw"]: Destruction complete after 1s
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["engenharia"]: Destroying... [id=eda262-g10-engenharia-20261202052907659000000002]
+module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_refined"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["raw"]: Destroying... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_lakeformation_permissions.le_refined["analista"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role_policy_attachment.glue_service: Destroying... [id=eda262-g10-glue-job-20261202052902906900000001]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["trusted"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_object.script["trusted_itens_pedido.py"]: Destroying... [id=scripts/trusted_itens_pedido.py]
+module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["raw"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role_policy.glue_buckets: Destroying... [id=eda262-g10-glue-job:camadas]
+module.lake_farmacia.aws_s3_object.script["trusted_itens_pedido.py"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_object.script["refined_receita_categoria.py"]: Destroying... [id=scripts/refined_receita_categoria.py]
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["negocio"]: Destruction complete after 0s
+module.lake_farmacia.aws_glue_catalog_table.raw: Destroying... [id=491940298003:eda262_g10_farmacia_raw:itens_pedido]
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["analista"]: Destruction complete after 0s
+module.lake_farmacia.aws_glue_catalog_table.refined: Destroying... [id=491940298003:eda262_g10_farmacia_refined:receita_categoria_dia]
+module.lake_farmacia.aws_s3_object.script["refined_receita_categoria.py"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role_policy_attachment.perfil["engenharia"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_policy.consumo["engenharia"]: Destroying... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-engenharia]
+module.lake_farmacia.aws_iam_policy.consumo["negocio"]: Destroying... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-negocio]
+module.lake_farmacia.aws_iam_role_policy_attachment.glue_service: Destruction complete after 0s
+module.lake_farmacia.aws_iam_policy.consumo["analista"]: Destroying... [id=arn:aws:iam::491940298003:policy/eda262-g10-consumo-analista]
+module.lake_farmacia.aws_iam_role_policy.glue_buckets: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role.glue_job: Destroying... [id=eda262-g10-glue-job]
+module.lake_farmacia.aws_glue_catalog_table.refined: Destruction complete after 1s
+module.lake_farmacia.aws_glue_catalog_table.raw: Destruction complete after 1s
+module.lake_farmacia.aws_iam_policy.consumo["negocio"]: Destruction complete after 1s
+module.lake_farmacia.aws_iam_policy.consumo["engenharia"]: Destruction complete after 1s
+module.lake_farmacia.aws_iam_policy.consumo["analista"]: Destruction complete after 1s
+module.lake_farmacia.aws_athena_workgroup.perfil["analista"]: Destroying... [id=eda262-g10-wg-analista]
+module.lake_farmacia.aws_athena_workgroup.perfil["engenharia"]: Destroying... [id=eda262-g10-wg-engenharia]
+module.lake_farmacia.aws_athena_workgroup.perfil["negocio"]: Destroying... [id=eda262-g10-wg-negocio]
+module.lake_farmacia.aws_iam_role.glue_job: Destruction complete after 1s
+module.lake_farmacia.aws_athena_workgroup.perfil["analista"]: Destruction complete after 0s
+module.lake_farmacia.aws_athena_workgroup.perfil["engenharia"]: Destruction complete after 0s
+module.lake_farmacia.aws_athena_workgroup.perfil["negocio"]: Destruction complete after 0s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-trusted"]: Destruction complete after 2s
+module.lake_farmacia.aws_lakeformation_permissions.analista_trusted: Destruction complete after 2s
+module.lake_farmacia.aws_glue_catalog_table.trusted: Destroying... [id=491940298003:eda262_g10_farmacia_trusted:itens_pedido]
+module.lake_farmacia.aws_glue_catalog_table.trusted: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-trusted"]: Destruction complete after 5s
+module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-refined"]: Destruction complete after 5s
+module.lake_farmacia.aws_lakeformation_resource.camada["refined"]: Destroying... [id=arn:aws:s3:::eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_iam_role.perfil["engenharia"]: Destroying... [id=eda262-g10-engenharia]
+module.lake_farmacia.aws_lakeformation_resource.camada["raw"]: Destroying... [id=arn:aws:s3:::eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_iam_role.perfil["negocio"]: Destroying... [id=eda262-g10-negocio]
+module.lake_farmacia.aws_lakeformation_resource.camada["trusted"]: Destroying... [id=arn:aws:s3:::eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_iam_role.perfil["analista"]: Destroying... [id=eda262-g10-analista]
+module.lake_farmacia.aws_lakeformation_resource.camada["trusted"]: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_resource.camada["raw"]: Destruction complete after 1s
+module.lake_farmacia.aws_lakeformation_resource.camada["refined"]: Destruction complete after 1s
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["trusted"]: Destroying... [id=4e294e79-a14e-daf3-0912-ce28fe0fdffd]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["raw"]: Destroying... [id=cbf32db2-ddcf-5472-ee05-c15eafa6519b]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["refined"]: Destroying... [id=c65b8c33-92bc-645b-8fc8-833eb5d2fd80]
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["trusted"]: Destruction complete after 0s
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["refined"]: Destruction complete after 0s
+module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["raw"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role_policy.lakeformation: Destroying... [id=eda262-g10-lakeformation:camadas]
+module.lake_farmacia.aws_glue_catalog_database.camada["raw"]: Destroying... [id=491940298003:eda262_g10_farmacia_raw]
+module.lake_farmacia.aws_glue_catalog_database.camada["refined"]: Destroying... [id=491940298003:eda262_g10_farmacia_refined]
+module.lake_farmacia.aws_glue_catalog_database.camada["trusted"]: Destroying... [id=491940298003:eda262_g10_farmacia_trusted]
+module.lake_farmacia.aws_iam_role_policy.lakeformation: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role.lakeformation: Destroying... [id=eda262-g10-lakeformation]
+module.lake_farmacia.aws_iam_role.perfil["engenharia"]: Destruction complete after 1s
+module.lake_farmacia.aws_iam_role.perfil["analista"]: Destruction complete after 1s
+module.lake_farmacia.aws_glue_catalog_database.camada["refined"]: Destruction complete after 0s
+module.lake_farmacia.aws_iam_role.perfil["negocio"]: Destruction complete after 1s
+module.lake_farmacia.aws_glue_catalog_database.camada["trusted"]: Destruction complete after 0s
+module.lake_farmacia.aws_glue_catalog_database.camada["raw"]: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket.camada["artefatos"]: Destroying... [id=eda262-g10-artefatos-298003]
+module.lake_farmacia.aws_s3_bucket.camada["raw"]: Destroying... [id=eda262-g10-lake-raw-298003]
+module.lake_farmacia.aws_s3_bucket.camada["athena_results"]: Destroying... [id=eda262-g10-athena-results-298003]
+module.lake_farmacia.aws_s3_bucket.camada["trusted"]: Destroying... [id=eda262-g10-lake-trusted-298003]
+module.lake_farmacia.aws_s3_bucket.camada["refined"]: Destroying... [id=eda262-g10-lake-refined-298003]
+module.lake_farmacia.aws_iam_role.lakeformation: Destruction complete after 0s
+module.lake_farmacia.aws_s3_bucket.camada["artefatos"]: Destruction complete after 1s
+module.lake_farmacia.aws_s3_bucket.camada["athena_results"]: Destruction complete after 2s
+module.lake_farmacia.aws_s3_bucket.camada["raw"]: Destruction complete after 2s
+module.lake_farmacia.aws_s3_bucket.camada["trusted"]: Destruction complete after 2s
+module.lake_farmacia.aws_s3_bucket.camada["refined"]: Destruction complete after 2s
+
+Destroy complete! Resources: 63 destroyed.

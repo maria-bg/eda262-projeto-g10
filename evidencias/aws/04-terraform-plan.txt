@@ -1,0 +1,1792 @@
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+module.lake_farmacia.data.aws_caller_identity.atual: Reading...
+module.lake_farmacia.data.aws_caller_identity.atual: Read complete after 0s [id=491940298003]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_raw"] will be created
+  + resource "aws_athena_named_query" "pergunta" {
+      + database    = "eda262_g10_farmacia_raw"
+      + description = "Mesma pergunta limpando o CSV bruto em SQL (linha de base de custo)."
+      + id          = (known after apply)
+      + name        = "eda262-g10-pergunta-raw"
+      + query       = <<-EOT
+            WITH tipado AS (
+              SELECT trim(item_id) AS item_id,
+                     trim(pedido_id) AS pedido_id,
+                     lower(trim(categoria)) AS categoria,
+                     lower(trim(status_pagamento)) AS status_pagamento,
+                     CASE WHEN regexp_like(trim(quantidade), '^-?[0-9]+$')
+                          THEN CAST(trim(quantidade) AS INTEGER) END AS quantidade,
+                     CASE WHEN regexp_like(replace(trim(preco_unitario), ',', '.'), '^-?[0-9]+([.][0-9]{1,2})?$')
+                          THEN CAST(replace(trim(preco_unitario), ',', '.') AS DECIMAL(10,2)) END AS preco_unitario,
+                     CASE WHEN regexp_like(trim(data_pedido), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN trim(data_pedido)
+                          WHEN regexp_like(trim(data_pedido), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$')
+                          THEN concat(substr(trim(data_pedido), 7, 4), '-', substr(trim(data_pedido), 4, 2), '-', substr(trim(data_pedido), 1, 2))
+                     END AS data_pedido,
+                     dt AS dt_chegada
+              FROM eda262_g10_farmacia_raw.itens_pedido
+            ),
+            validos AS (
+              SELECT *, row_number() OVER (PARTITION BY item_id ORDER BY dt_chegada) AS ordem
+              FROM tipado
+              WHERE quantidade > 0 AND preco_unitario > 0 AND data_pedido IS NOT NULL
+                AND status_pagamento IN ('pago', 'pendente', 'cancelado')
+            )
+            SELECT categoria,
+                   CAST(SUM(quantidade * preco_unitario) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(quantidade * preco_unitario) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM validos
+            WHERE ordem = 1
+              AND data_pedido BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      + workgroup   = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_refined"] will be created
+  + resource "aws_athena_named_query" "pergunta" {
+      + database    = "eda262_g10_farmacia_refined"
+      + description = "Pergunta de negócio na refined (meta 131072 bytes)."
+      + id          = (known after apply)
+      + name        = "eda262-g10-pergunta-refined"
+      + query       = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,
+                   SUM(pedidos) AS pedidos_30d,
+                   CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_refined.receita_categoria_dia
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      + workgroup   = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_athena_named_query.pergunta["pergunta_trusted"] will be created
+  + resource "aws_athena_named_query" "pergunta" {
+      + database    = "eda262_g10_farmacia_trusted"
+      + description = "Mesma pergunta calculada na trusted (meta 3145728 bytes)."
+      + id          = (known after apply)
+      + name        = "eda262-g10-pergunta-trusted"
+      + query       = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(valor_item) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(valor_item) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_trusted.itens_pedido
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      + workgroup   = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["analista"] will be created
+  + resource "aws_athena_workgroup" "perfil" {
+      + arn           = (known after apply)
+      + description   = "Workgroup do perfil analista; teto de 104857600 bytes por consulta."
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "eda262-g10-wg-analista"
+      + state         = "ENABLED"
+      + tags_all      = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + configuration {
+          + bytes_scanned_cutoff_per_query     = 104857600
+          + enforce_workgroup_configuration    = true
+          + publish_cloudwatch_metrics_enabled = true
+          + requester_pays_enabled             = false
+
+          + engine_version {
+              + effective_engine_version = (known after apply)
+              + selected_engine_version  = "Athena engine version 3"
+            }
+
+          + result_configuration {
+              + output_location = (known after apply)
+
+              + encryption_configuration {
+                  + encryption_option = "SSE_S3"
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["engenharia"] will be created
+  + resource "aws_athena_workgroup" "perfil" {
+      + arn           = (known after apply)
+      + description   = "Workgroup do perfil engenharia; teto de 1073741824 bytes por consulta."
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "eda262-g10-wg-engenharia"
+      + state         = "ENABLED"
+      + tags_all      = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + configuration {
+          + bytes_scanned_cutoff_per_query     = 1073741824
+          + enforce_workgroup_configuration    = true
+          + publish_cloudwatch_metrics_enabled = true
+          + requester_pays_enabled             = false
+
+          + engine_version {
+              + effective_engine_version = (known after apply)
+              + selected_engine_version  = "Athena engine version 3"
+            }
+
+          + result_configuration {
+              + output_location = (known after apply)
+
+              + encryption_configuration {
+                  + encryption_option = "SSE_S3"
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_athena_workgroup.perfil["negocio"] will be created
+  + resource "aws_athena_workgroup" "perfil" {
+      + arn           = (known after apply)
+      + description   = "Workgroup do perfil negocio; teto de 10485760 bytes por consulta."
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "eda262-g10-wg-negocio"
+      + state         = "ENABLED"
+      + tags_all      = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + configuration {
+          + bytes_scanned_cutoff_per_query     = 10485760
+          + enforce_workgroup_configuration    = true
+          + publish_cloudwatch_metrics_enabled = true
+          + requester_pays_enabled             = false
+
+          + engine_version {
+              + effective_engine_version = (known after apply)
+              + selected_engine_version  = "Athena engine version 3"
+            }
+
+          + result_configuration {
+              + output_location = (known after apply)
+
+              + encryption_configuration {
+                  + encryption_option = "SSE_S3"
+                }
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["raw"] will be created
+  + resource "aws_glue_catalog_database" "camada" {
+      + arn          = (known after apply)
+      + catalog_id   = (known after apply)
+      + description  = "Camada raw do lake da farmácia online (grupo eda262-g10)."
+      + id           = (known after apply)
+      + location_uri = (known after apply)
+      + name         = "eda262_g10_farmacia_raw"
+      + tags_all     = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + create_table_default_permission (known after apply)
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["refined"] will be created
+  + resource "aws_glue_catalog_database" "camada" {
+      + arn          = (known after apply)
+      + catalog_id   = (known after apply)
+      + description  = "Camada refined do lake da farmácia online (grupo eda262-g10)."
+      + id           = (known after apply)
+      + location_uri = (known after apply)
+      + name         = "eda262_g10_farmacia_refined"
+      + tags_all     = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + create_table_default_permission (known after apply)
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_database.camada["trusted"] will be created
+  + resource "aws_glue_catalog_database" "camada" {
+      + arn          = (known after apply)
+      + catalog_id   = (known after apply)
+      + description  = "Camada trusted do lake da farmácia online (grupo eda262-g10)."
+      + id           = (known after apply)
+      + location_uri = (known after apply)
+      + name         = "eda262_g10_farmacia_trusted"
+      + tags_all     = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+
+      + create_table_default_permission (known after apply)
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.raw will be created
+  + resource "aws_glue_catalog_table" "raw" {
+      + arn           = (known after apply)
+      + catalog_id    = (known after apply)
+      + database_name = (known after apply)
+      + description   = "Itens de pedido exatamente como o export mandou (CSV). dt = dia em que o arquivo chegou."
+      + id            = (known after apply)
+      + name          = "itens_pedido"
+      + parameters    = (known after apply)
+      + table_type    = "EXTERNAL_TABLE"
+
+      + partition_index (known after apply)
+
+      + partition_keys {
+          + comment = "Dia de chegada do arquivo na raw (AAAA-MM-DD)."
+          + name    = "dt"
+          + type    = "string"
+        }
+
+      + storage_descriptor {
+          + input_format  = "org.apache.hadoop.mapred.TextInputFormat"
+          + location      = (known after apply)
+          + output_format = "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat"
+
+          + columns {
+              + comment = "Identificador do pedido, como veio do export."
+              + name    = "pedido_id"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Identificador do item, chave de deduplicação."
+              + name    = "item_id"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Nome do produto; pode vir como a string null."
+              + name    = "produto_nome"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Categoria com caixa e espaços inconsistentes."
+              + name    = "categoria"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Texto: pode vir 0, negativo, vazio ou por extenso."
+              + name    = "quantidade"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Texto: pode vir com vírgula decimal, vazio ou <= 0."
+              + name    = "preco_unitario"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Texto: AAAA-MM-DD ou DD/MM/AAAA."
+              + name    = "data_pedido"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "pago, pendente ou cancelado, com caixa inconsistente."
+              + name    = "status_pagamento"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Identificador do cliente (dado pessoal)."
+              + name    = "cliente_id"
+              + type    = "string"
+            }
+
+          + ser_de_info {
+              + name                  = "OpenCSVSerde"
+              + parameters            = {
+                  + "escapeChar"    = "\\"
+                  + "quoteChar"     = "\""
+                  + "separatorChar" = ","
+                }
+              + serialization_library = "org.apache.hadoop.hive.serde2.OpenCSVSerde"
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.refined will be created
+  + resource "aws_glue_catalog_table" "refined" {
+      + arn           = (known after apply)
+      + catalog_id    = (known after apply)
+      + database_name = (known after apply)
+      + description   = "Receita sem cancelados e pedidos distintos por categoria e dia do pedido, sem identificador de cliente. Responde: receita e ticket médio por pedido por categoria nos últimos 30 dias (SUM(receita)/SUM(pedidos))."
+      + id            = (known after apply)
+      + name          = "receita_categoria_dia"
+      + parameters    = (known after apply)
+      + table_type    = "EXTERNAL_TABLE"
+
+      + partition_index (known after apply)
+
+      + partition_keys {
+          + comment = "Data do pedido (AAAA-MM-DD)."
+          + name    = "dt"
+          + type    = "string"
+        }
+
+      + storage_descriptor {
+          + input_format  = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
+          + location      = (known after apply)
+          + output_format = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
+
+          + columns {
+              + comment = "Categoria normalizada do produto."
+              + name    = "categoria"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Soma de valor_item dos pedidos não cancelados (pago + pendente), em BRL."
+              + name    = "receita"
+              + type    = "decimal(14,2)"
+            }
+          + columns {
+              + comment = "Pedidos distintos não cancelados com ao menos um item da categoria no dia; somável entre dias porque cada pedido tem uma única data."
+              + name    = "pedidos"
+              + type    = "bigint"
+            }
+          + columns {
+              + comment = "Itens de pedido não cancelados."
+              + name    = "itens"
+              + type    = "bigint"
+            }
+          + columns {
+              + comment = "Soma de quantidade dos itens não cancelados."
+              + name    = "unidades"
+              + type    = "bigint"
+            }
+          + columns {
+              + comment = "Pedidos distintos cancelados com item da categoria no dia (fora da receita)."
+              + name    = "pedidos_cancelados"
+              + type    = "bigint"
+            }
+          + columns {
+              + comment = "Valor dos itens cancelados, excluído da receita, em BRL."
+              + name    = "receita_cancelada"
+              + type    = "decimal(14,2)"
+            }
+
+          + ser_de_info {
+              + serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_catalog_table.trusted will be created
+  + resource "aws_glue_catalog_table" "trusted" {
+      + arn           = (known after apply)
+      + catalog_id    = (known after apply)
+      + database_name = (known after apply)
+      + description   = "Uma linha por item de pedido, limpa, tipada e deduplicada por item_id. dt = data do pedido."
+      + id            = (known after apply)
+      + name          = "itens_pedido"
+      + parameters    = (known after apply)
+      + table_type    = "EXTERNAL_TABLE"
+
+      + partition_index (known after apply)
+
+      + partition_keys {
+          + comment = "Data do pedido (AAAA-MM-DD), chave de partição."
+          + name    = "dt"
+          + type    = "string"
+        }
+
+      + storage_descriptor {
+          + input_format  = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
+          + location      = (known after apply)
+          + output_format = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
+
+          + columns {
+              + comment = "Identificador do pedido."
+              + name    = "pedido_id"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Identificador do item; chave única da tabela."
+              + name    = "item_id"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Nome do produto; NULL quando o export trouxe a string null."
+              + name    = "produto_nome"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Categoria normalizada com lower(trim()): medicamentos, higiene, dermocosmeticos, vitaminas, equipamentos."
+              + name    = "categoria"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Unidades do item; sempre > 0."
+              + name    = "quantidade"
+              + type    = "int"
+            }
+          + columns {
+              + comment = "Preço unitário em BRL; vírgula convertida, sempre > 0."
+              + name    = "preco_unitario"
+              + type    = "decimal(10,2)"
+            }
+          + columns {
+              + comment = "quantidade x preco_unitario, em BRL."
+              + name    = "valor_item"
+              + type    = "decimal(12,2)"
+            }
+          + columns {
+              + comment = "Data do pedido; DD/MM/AAAA convertida para AAAA-MM-DD."
+              + name    = "data_pedido"
+              + type    = "date"
+            }
+          + columns {
+              + comment = "pago, pendente ou cancelado (minúsculo)."
+              + name    = "status_pagamento"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Identificador do cliente; oculto para o perfil analista."
+              + name    = "cliente_id"
+              + type    = "string"
+            }
+          + columns {
+              + comment = "Dia em que o arquivo chegou na raw (linhagem e janela de atraso)."
+              + name    = "dt_chegada"
+              + type    = "string"
+            }
+
+          + ser_de_info {
+              + serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_glue_job.refined will be created
+  + resource "aws_glue_job" "refined" {
+      + arn               = (known after apply)
+      + default_arguments = (known after apply)
+      + description       = "trusted -> refined: receita e pedidos por categoria e dia, sem identificadores."
+      + glue_version      = "4.0"
+      + id                = (known after apply)
+      + max_capacity      = (known after apply)
+      + max_retries       = 0
+      + name              = "eda262-g10-job-refined"
+      + number_of_workers = 2
+      + role_arn          = (known after apply)
+      + tags_all          = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + timeout           = 15
+      + worker_type       = "G.1X"
+
+      + command {
+          + name            = "glueetl"
+          + python_version  = "3"
+          + runtime         = (known after apply)
+          + script_location = (known after apply)
+        }
+
+      + execution_property (known after apply)
+
+      + notification_property (known after apply)
+    }
+
+  # module.lake_farmacia.aws_glue_job.trusted will be created
+  + resource "aws_glue_job" "trusted" {
+      + arn               = (known after apply)
+      + default_arguments = (known after apply)
+      + description       = "raw (CSV) -> trusted (Parquet): limpeza, janela de atraso, dedup por item_id, overwrite dinâmico por dt."
+      + glue_version      = "4.0"
+      + id                = (known after apply)
+      + max_capacity      = (known after apply)
+      + max_retries       = 0
+      + name              = "eda262-g10-job-trusted"
+      + number_of_workers = 2
+      + role_arn          = (known after apply)
+      + tags_all          = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + timeout           = 15
+      + worker_type       = "G.1X"
+
+      + command {
+          + name            = "glueetl"
+          + python_version  = "3"
+          + runtime         = (known after apply)
+          + script_location = (known after apply)
+        }
+
+      + execution_property (known after apply)
+
+      + notification_property (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["analista"] will be created
+  + resource "aws_iam_policy" "consumo" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = "eda262-g10-consumo-analista"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["engenharia"] will be created
+  + resource "aws_iam_policy" "consumo" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = "eda262-g10-consumo-engenharia"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_policy.consumo["negocio"] will be created
+  + resource "aws_iam_policy" "consumo" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = "eda262-g10-consumo-negocio"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+    }
+
+  # module.lake_farmacia.aws_iam_role.glue_job will be created
+  + resource "aws_iam_role" "glue_job" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "glue.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "eda262-g10-glue-job"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role.lakeformation will be created
+  + resource "aws_iam_role" "lakeformation" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lakeformation.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "eda262-g10-lakeformation"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["analista"] will be created
+  + resource "aws_iam_role" "perfil" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "eda262-g10-analista"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["engenharia"] will be created
+  + resource "aws_iam_role" "perfil" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "eda262-g10-engenharia"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role.perfil["negocio"] will be created
+  + resource "aws_iam_role" "perfil" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::491940298003:root"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "eda262-g10-negocio"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy.glue_buckets will be created
+  + resource "aws_iam_role_policy" "glue_buckets" {
+      + id          = (known after apply)
+      + name        = "camadas"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy.lakeformation will be created
+  + resource "aws_iam_role_policy" "lakeformation" {
+      + id          = (known after apply)
+      + name        = "camadas"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.glue_service will be created
+  + resource "aws_iam_role_policy_attachment" "glue_service" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
+      + role       = "eda262-g10-glue-job"
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["analista"] will be created
+  + resource "aws_iam_role_policy_attachment" "perfil" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "eda262-g10-analista"
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["engenharia"] will be created
+  + resource "aws_iam_role_policy_attachment" "perfil" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "eda262-g10-engenharia"
+    }
+
+  # module.lake_farmacia.aws_iam_role_policy_attachment.perfil["negocio"] will be created
+  + resource "aws_iam_role_policy_attachment" "perfil" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "eda262-g10-negocio"
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.analista_trusted will be created
+  + resource "aws_lakeformation_permissions" "analista_trusted" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns {
+          + catalog_id            = (known after apply)
+          + database_name         = (known after apply)
+          + excluded_column_names = [
+              + "cliente_id",
+            ]
+          + name                  = "itens_pedido"
+          + wildcard              = true
+        }
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-refined"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_refined"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["analista-trusted"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_trusted"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-raw"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_raw"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-refined"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_refined"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["engenharia-trusted"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_trusted"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.descreve_banco["negocio-refined"] will be created
+  + resource "aws_lakeformation_permissions" "descreve_banco" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database {
+          + catalog_id = (known after apply)
+          + name       = "eda262_g10_farmacia_refined"
+        }
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table (known after apply)
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["raw"] will be created
+  + resource "aws_lakeformation_permissions" "engenharia" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table {
+          + catalog_id    = (known after apply)
+          + database_name = (known after apply)
+          + name          = "itens_pedido"
+          + wildcard      = false
+        }
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["refined"] will be created
+  + resource "aws_lakeformation_permissions" "engenharia" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table {
+          + catalog_id    = (known after apply)
+          + database_name = (known after apply)
+          + name          = "receita_categoria_dia"
+          + wildcard      = false
+        }
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.engenharia["trusted"] will be created
+  + resource "aws_lakeformation_permissions" "engenharia" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table {
+          + catalog_id    = (known after apply)
+          + database_name = (known after apply)
+          + name          = "itens_pedido"
+          + wildcard      = false
+        }
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.le_refined["analista"] will be created
+  + resource "aws_lakeformation_permissions" "le_refined" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table {
+          + catalog_id    = (known after apply)
+          + database_name = (known after apply)
+          + name          = "receita_categoria_dia"
+          + wildcard      = false
+        }
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_permissions.le_refined["negocio"] will be created
+  + resource "aws_lakeformation_permissions" "le_refined" {
+      + catalog_resource              = false
+      + id                            = (known after apply)
+      + permissions                   = [
+          + "DESCRIBE",
+          + "SELECT",
+        ]
+      + permissions_with_grant_option = (known after apply)
+      + principal                     = (known after apply)
+
+      + data_location (known after apply)
+
+      + database (known after apply)
+
+      + lf_tag (known after apply)
+
+      + lf_tag_policy (known after apply)
+
+      + table {
+          + catalog_id    = (known after apply)
+          + database_name = (known after apply)
+          + name          = "receita_categoria_dia"
+          + wildcard      = false
+        }
+
+      + table_with_columns (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["raw"] will be created
+  + resource "aws_lakeformation_resource" "camada" {
+      + arn                   = (known after apply)
+      + hybrid_access_enabled = (known after apply)
+      + id                    = (known after apply)
+      + last_modified         = (known after apply)
+      + role_arn              = (known after apply)
+      + with_federation       = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["refined"] will be created
+  + resource "aws_lakeformation_resource" "camada" {
+      + arn                   = (known after apply)
+      + hybrid_access_enabled = (known after apply)
+      + id                    = (known after apply)
+      + last_modified         = (known after apply)
+      + role_arn              = (known after apply)
+      + with_federation       = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_lakeformation_resource.camada["trusted"] will be created
+  + resource "aws_lakeformation_resource" "camada" {
+      + arn                   = (known after apply)
+      + hybrid_access_enabled = (known after apply)
+      + id                    = (known after apply)
+      + last_modified         = (known after apply)
+      + role_arn              = (known after apply)
+      + with_federation       = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["artefatos"] will be created
+  + resource "aws_s3_bucket" "camada" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "eda262-g10-artefatos-298003"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["athena_results"] will be created
+  + resource "aws_s3_bucket" "camada" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "eda262-g10-athena-results-298003"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["raw"] will be created
+  + resource "aws_s3_bucket" "camada" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "eda262-g10-lake-raw-298003"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["refined"] will be created
+  + resource "aws_s3_bucket" "camada" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "eda262-g10-lake-refined-298003"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket.camada["trusted"] will be created
+  + resource "aws_s3_bucket" "camada" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "eda262-g10-lake-trusted-298003"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["artefatos"] will be created
+  + resource "aws_s3_bucket_public_access_block" "camada" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["athena_results"] will be created
+  + resource "aws_s3_bucket_public_access_block" "camada" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["raw"] will be created
+  + resource "aws_s3_bucket_public_access_block" "camada" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["refined"] will be created
+  + resource "aws_s3_bucket_public_access_block" "camada" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_public_access_block.camada["trusted"] will be created
+  + resource "aws_s3_bucket_public_access_block" "camada" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["artefatos"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["athena_results"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["raw"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["refined"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_bucket_server_side_encryption_configuration.camada["trusted"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "camada" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.lake_farmacia.aws_s3_object.script["refined_receita_categoria.py"] will be created
+  + resource "aws_s3_object" "script" {
+      + acl                    = (known after apply)
+      + arn                    = (known after apply)
+      + bucket                 = (known after apply)
+      + bucket_key_enabled     = (known after apply)
+      + checksum_crc32         = (known after apply)
+      + checksum_crc32c        = (known after apply)
+      + checksum_crc64nvme     = (known after apply)
+      + checksum_sha1          = (known after apply)
+      + checksum_sha256        = (known after apply)
+      + content_type           = (known after apply)
+      + etag                   = "4ee88d196f2509469fbe3c380250b776"
+      + force_destroy          = false
+      + id                     = (known after apply)
+      + key                    = "scripts/refined_receita_categoria.py"
+      + kms_key_id             = (known after apply)
+      + server_side_encryption = (known after apply)
+      + source                 = "./scripts/refined_receita_categoria.py"
+      + storage_class          = (known after apply)
+      + tags_all               = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + version_id             = (known after apply)
+    }
+
+  # module.lake_farmacia.aws_s3_object.script["trusted_itens_pedido.py"] will be created
+  + resource "aws_s3_object" "script" {
+      + acl                    = (known after apply)
+      + arn                    = (known after apply)
+      + bucket                 = (known after apply)
+      + bucket_key_enabled     = (known after apply)
+      + checksum_crc32         = (known after apply)
+      + checksum_crc32c        = (known after apply)
+      + checksum_crc64nvme     = (known after apply)
+      + checksum_sha1          = (known after apply)
+      + checksum_sha256        = (known after apply)
+      + content_type           = (known after apply)
+      + etag                   = "ee34282c564bcb48374daeb968b858b1"
+      + force_destroy          = false
+      + id                     = (known after apply)
+      + key                    = "scripts/trusted_itens_pedido.py"
+      + kms_key_id             = (known after apply)
+      + server_side_encryption = (known after apply)
+      + source                 = "./scripts/trusted_itens_pedido.py"
+      + storage_class          = (known after apply)
+      + tags_all               = {
+          + "ambiente" = "prod"
+          + "cenario"  = "farmacia-online"
+          + "grupo"    = "g10"
+          + "projeto"  = "engenharia-de-dados"
+          + "turma"    = "eda262"
+        }
+      + version_id             = (known after apply)
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["raw"] will be created
+  + resource "terraform_data" "revoga_iam_allowed_principals" {
+      + id     = (known after apply)
+      + input  = "eda262_g10_farmacia_raw"
+      + output = (known after apply)
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["refined"] will be created
+  + resource "terraform_data" "revoga_iam_allowed_principals" {
+      + id     = (known after apply)
+      + input  = "eda262_g10_farmacia_refined"
+      + output = (known after apply)
+    }
+
+  # module.lake_farmacia.terraform_data.revoga_iam_allowed_principals["trusted"] will be created
+  + resource "terraform_data" "revoga_iam_allowed_principals" {
+      + id     = (known after apply)
+      + input  = "eda262_g10_farmacia_trusted"
+      + output = (known after apply)
+    }
+
+Plan: 63 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + bucket_artefatos          = "eda262-g10-artefatos-298003"
+  + bucket_athena_results     = "eda262-g10-athena-results-298003"
+  + bucket_raw                = "eda262-g10-lake-raw-298003"
+  + bucket_refined            = "eda262-g10-lake-refined-298003"
+  + bucket_trusted            = "eda262-g10-lake-trusted-298003"
+  + colunas_ocultas_analista  = [
+      + "cliente_id",
+    ]
+  + consultas_athena          = {
+      + pergunta_raw     = <<-EOT
+            WITH tipado AS (
+              SELECT trim(item_id) AS item_id,
+                     trim(pedido_id) AS pedido_id,
+                     lower(trim(categoria)) AS categoria,
+                     lower(trim(status_pagamento)) AS status_pagamento,
+                     CASE WHEN regexp_like(trim(quantidade), '^-?[0-9]+$')
+                          THEN CAST(trim(quantidade) AS INTEGER) END AS quantidade,
+                     CASE WHEN regexp_like(replace(trim(preco_unitario), ',', '.'), '^-?[0-9]+([.][0-9]{1,2})?$')
+                          THEN CAST(replace(trim(preco_unitario), ',', '.') AS DECIMAL(10,2)) END AS preco_unitario,
+                     CASE WHEN regexp_like(trim(data_pedido), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN trim(data_pedido)
+                          WHEN regexp_like(trim(data_pedido), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$')
+                          THEN concat(substr(trim(data_pedido), 7, 4), '-', substr(trim(data_pedido), 4, 2), '-', substr(trim(data_pedido), 1, 2))
+                     END AS data_pedido,
+                     dt AS dt_chegada
+              FROM eda262_g10_farmacia_raw.itens_pedido
+            ),
+            validos AS (
+              SELECT *, row_number() OVER (PARTITION BY item_id ORDER BY dt_chegada) AS ordem
+              FROM tipado
+              WHERE quantidade > 0 AND preco_unitario > 0 AND data_pedido IS NOT NULL
+                AND status_pagamento IN ('pago', 'pendente', 'cancelado')
+            )
+            SELECT categoria,
+                   CAST(SUM(quantidade * preco_unitario) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(quantidade * preco_unitario) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM validos
+            WHERE ordem = 1
+              AND data_pedido BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      + pergunta_refined = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,
+                   SUM(pedidos) AS pedidos_30d,
+                   CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_refined.receita_categoria_dia
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+      + pergunta_trusted = <<-EOT
+            SELECT categoria,
+                   CAST(SUM(valor_item) AS DECIMAL(14,2)) AS receita_30d,
+                   COUNT(DISTINCT pedido_id) AS pedidos_30d,
+                   CAST(ROUND(SUM(valor_item) / COUNT(DISTINCT pedido_id), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido
+            FROM eda262_g10_farmacia_trusted.itens_pedido
+            WHERE dt BETWEEN '2026-11-01' AND '2026-11-30'
+              AND status_pagamento <> 'cancelado'
+            GROUP BY categoria
+            ORDER BY receita_30d DESC
+        EOT
+    }
+  + data_referencia           = "2026-11-30"
+  + database_raw              = "eda262_g10_farmacia_raw"
+  + database_refined          = "eda262_g10_farmacia_refined"
+  + database_trusted          = "eda262_g10_farmacia_trusted"
+  + janela_atraso_dias        = 3
+  + job_refined               = "eda262-g10-job-refined"
+  + job_trusted               = "eda262-g10-job-trusted"
+  + meta_bytes_refined        = 131072
+  + meta_bytes_trusted        = 3145728
+  + nomes_iam                 = {
+      + papeis    = [
+          + "eda262-g10-glue-job",
+          + "eda262-g10-lakeformation",
+          + "eda262-g10-analista",
+          + "eda262-g10-engenharia",
+          + "eda262-g10-negocio",
+        ]
+      + politicas = [
+          + "eda262-g10-consumo-analista",
+          + "eda262-g10-consumo-engenharia",
+          + "eda262-g10-consumo-negocio",
+        ]
+    }
+  + papel_analista            = (known after apply)
+  + papel_engenharia          = (known after apply)
+  + papel_negocio             = (known after apply)
+  + periodo_fim               = "2026-11-30"
+  + periodo_inicio            = "2026-11-01"
+  + permissoes_lake_formation = {
+      + analista_excluidas = [
+          + "cliente_id",
+        ]
+      + bancos             = {
+          + analista-refined   = [
+              + "DESCRIBE",
+            ]
+          + analista-trusted   = [
+              + "DESCRIBE",
+            ]
+          + engenharia-raw     = [
+              + "DESCRIBE",
+            ]
+          + engenharia-refined = [
+              + "DESCRIBE",
+            ]
+          + engenharia-trusted = [
+              + "DESCRIBE",
+            ]
+          + negocio-refined    = [
+              + "DESCRIBE",
+            ]
+        }
+      + engenharia         = {
+          + raw     = [
+              + "DESCRIBE",
+              + "SELECT",
+            ]
+          + refined = [
+              + "DESCRIBE",
+              + "SELECT",
+            ]
+          + trusted = [
+              + "DESCRIBE",
+              + "SELECT",
+            ]
+        }
+      + refined            = [
+          + "analista",
+          + "negocio",
+        ]
+    }
+  + regiao                    = "us-east-1"
+  + tabela_raw                = "itens_pedido"
+  + tabela_refined            = "receita_categoria_dia"
+  + tabela_trusted            = "itens_pedido"
+  + workgroup_analista        = "eda262-g10-wg-analista"
+  + workgroup_engenharia      = "eda262-g10-wg-engenharia"
+  + workgroup_negocio         = "eda262-g10-wg-negocio"
+  + workspace                 = "prod"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

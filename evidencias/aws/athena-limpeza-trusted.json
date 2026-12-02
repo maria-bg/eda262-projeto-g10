@@ -1,0 +1,42 @@
+{
+    "QueryExecution": {
+        "QueryExecutionId": "e4fe1e9f-07f3-4c72-9654-b42bbf00c437",
+        "Query": "SELECT count(*), count(DISTINCT item_id), count(DISTINCT categoria),\n sum(CASE WHEN categoria <> lower(trim(categoria)) THEN 1 ELSE 0 END), min(quantidade), min(preco_unitario),\n sum(CASE WHEN lower(produto_nome) = 'null' THEN 1 ELSE 0 END), sum(CASE WHEN data_pedido IS NULL THEN 1 ELSE 0 END),\n count(DISTINCT dt), round(100.0 * sum(CASE WHEN status_pagamento = 'cancelado' THEN 1 ELSE 0 END) / count(*), 2)\n FROM eda262_g10_farmacia_trusted.itens_pedido",
+        "StatementType": "DML",
+        "ResultConfiguration": {
+            "OutputLocation": "s3://eda262-g10-athena-results-298003/engenharia/e4fe1e9f-07f3-4c72-9654-b42bbf00c437.csv",
+            "EncryptionConfiguration": {
+                "EncryptionOption": "SSE_S3"
+            }
+        },
+        "ResultReuseConfiguration": {
+            "ResultReuseByAgeConfiguration": {
+                "Enabled": false
+            }
+        },
+        "QueryExecutionContext": {},
+        "Status": {
+            "State": "SUCCEEDED",
+            "SubmissionDateTime": "2026-12-02T02:45:02.773000-03:00",
+            "CompletionDateTime": "2026-12-02T02:45:03.969000-03:00"
+        },
+        "Statistics": {
+            "EngineExecutionTimeInMillis": 998,
+            "DataScannedInBytes": 2250963,
+            "TotalExecutionTimeInMillis": 1196,
+            "QueryQueueTimeInMillis": 91,
+            "ServicePreProcessingTimeInMillis": 85,
+            "QueryPlanningTimeInMillis": 408,
+            "ServiceProcessingTimeInMillis": 22,
+            "ResultReuseInformation": {
+                "ReusedPreviousResult": false
+            }
+        },
+        "WorkGroup": "eda262-g10-wg-engenharia",
+        "EngineVersion": {
+            "SelectedEngineVersion": "Athena engine version 3",
+            "EffectiveEngineVersion": "Athena engine version 3"
+        },
+        "SubstatementType": "SELECT"
+    }
+}
