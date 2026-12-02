@@ -1,0 +1,133 @@
+{
+  "origem": "parte-2/scripts/gerar_dados.py --seed 42 --data-referencia 2026-11-30 (verdade calculada antes de sujar os dados)",
+  "seed": 42,
+  "data_referencia": "2026-11-30",
+  "periodo": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "janela_atraso_dias": 3,
+  "dias_backfill": [
+    "2026-11-20"
+  ],
+  "raw": {
+    "arquivos": 63,
+    "linhas": 305645,
+    "bytes": 28909935
+  },
+  "carga_diaria": {
+    "linhas_lidas_da_raw": 305645,
+    "descartes": {
+      "preco_invalido": 3078,
+      "quantidade_invalida": 3642
+    },
+    "fora_da_janela": 1429,
+    "duplicatas_removidas": 6096,
+    "linhas_gravadas_neste_run": 291400,
+    "particoes_gravadas_neste_run": 60
+  },
+  "backfill": {
+    "linhas_lidas_da_raw": 305645,
+    "descartes": {
+      "preco_invalido": 3078,
+      "quantidade_invalida": 3642
+    },
+    "fora_da_janela": 0,
+    "duplicatas_removidas": 28,
+    "linhas_gravadas_neste_run": 5594,
+    "particoes_gravadas_neste_run": 1
+  },
+  "trusted_apos_diaria": {
+    "linhas": 291400,
+    "linhas_dia_backfill": 4177
+  },
+  "trusted_final": {
+    "linhas": 292817,
+    "particoes": 60,
+    "pedidos_distintos": 124389,
+    "valor_total_itens": "19984773.30",
+    "itens_cancelados": 23711,
+    "pct_itens_cancelados": 8.1,
+    "pedidos_cancelados": 9911,
+    "pct_pedidos_cancelados": 7.97,
+    "valor_cancelado": "1621564.50",
+    "pct_valor_cancelado": 8.11,
+    "linhas_dia_backfill": 5594
+  },
+  "resposta_apos_carga_diaria": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3077252.40",
+        "pedidos_30d": 19479,
+        "ticket_medio_pedido": "157.98"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2193319.70",
+        "pedidos_30d": 13121,
+        "ticket_medio_pedido": "167.16"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1805946.00",
+        "pedidos_30d": 19736,
+        "ticket_medio_pedido": "91.51"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1578282.60",
+        "pedidos_30d": 34897,
+        "ticket_medio_pedido": "45.23"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "928271.50",
+        "pedidos_30d": 27083,
+        "ticket_medio_pedido": "34.28"
+      }
+    ]
+  },
+  "resposta_final": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  }
+}
