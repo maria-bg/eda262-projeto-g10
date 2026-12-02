@@ -1,0 +1,36 @@
+{
+  "metodo": "raw = bytes de todos os CSV (sem colunar, sem poda por data do pedido); parquet = rodapé + column chunks das colunas lidas nas 30 partições do período",
+  "periodo": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "armazenamento": {
+    "raw_csv_bytes": 28909935,
+    "trusted_parquet_bytes": 4986925,
+    "refined_parquet_bytes": 138465,
+    "compressao_trusted_vs_raw": 5.8
+  },
+  "consulta_raw": {
+    "bytes": 28909935,
+    "mib": 27.5707,
+    "custo_usd_sem_minimo": 0.00014455,
+    "custo_usd_cobrado_minimo_10mb": 0.00014455,
+    "arquivos": 63
+  },
+  "consulta_trusted": {
+    "bytes": 900501,
+    "mib": 0.8588,
+    "custo_usd_sem_minimo": 4.5e-06,
+    "custo_usd_cobrado_minimo_10mb": 5.243e-05,
+    "arquivos": 30
+  },
+  "consulta_refined": {
+    "bytes": 53092,
+    "mib": 0.0506,
+    "custo_usd_sem_minimo": 2.7e-07,
+    "custo_usd_cobrado_minimo_10mb": 5.243e-05,
+    "arquivos": 30
+  },
+  "reducao_raw_para_trusted": 32.1,
+  "reducao_raw_para_refined": 544.5
+}

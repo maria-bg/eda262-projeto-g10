@@ -1,0 +1,1 @@
+sufixo_bucket=''  (vazio = nomes exatos do guia: eda262-g10-lake-<camada>)

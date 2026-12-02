@@ -1,0 +1,1 @@
+arn:aws:iam::123456789012:user/simulado adicionado aos administradores do Lake Formation (os demais foram mantidos)

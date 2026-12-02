@@ -1,0 +1,583 @@
+simulação em <simulacao> (aws e terraform simulados; Glue executa os scripts PySpark reais; Athena via DuckDB)
+
+######## 00:03:31  00 pré-voo: identidade e ferramentas
+data_execucao_utc=2026-12-02T03:03:31Z
+conta=123456789012
+arn=arn:aws:iam::123456789012:user/simulado
+regiao=us-east-1
+workspace=prod
+aws-cli/2.simulado Python/3 simulador-local
+Terraform v1.simulado
+Python 3.15.2
+
+######## 00:03:31  01 sufixo de bucket
+sufixo_bucket=''  (vazio = nomes exatos do guia: eda262-g10-lake-<camada>)
+
+######## 00:03:32  02 administrador do Lake Formation
+arn:aws:iam::123456789012:user/simulado adicionado aos administradores do Lake Formation (os demais foram mantidos)
+
+######## 00:03:32  03 bootstrap: bucket de state + tabela de lock (workspace local conta-123456789012)
+Apply complete! Resources: simulado added, 0 changed, 0 destroyed.
+
+######## 00:03:32  04 terraform apply da Parte 2 (workspace prod)
+Switched to workspace "prod".
+Plan: simulado
+Apply complete! Resources: simulado added, 0 changed, 0 destroyed.
+recursos no state: 30
+
+######## 00:03:32  05 carga da raw
+00:03:33  gerando o raw determinístico (seed 42, referência 2026-11-30)
+raw: 63 arquivos, 305645 linhas, 28909935 bytes em <repo>/parte-2/dados/raw
+trusted esperada: 292817 itens
+00:03:36  enviando para s3://eda262-g10-lake-raw/itens_pedido/ (dt = dia de chegada)
+Total Objects: 63
+   Total Size: 28909935
+esperado: Total Objects: 63 | Total Size: 28909935 | linhas: 305645
+lote atrasado dentro da janela: pedidos de 2026-11-27 chegando em 2026-11-30
+lote atrasado fora da janela:   pedidos de 2026-11-20 chegando em 2026-11-30 (só o backfill recupera)
+arquivo reenviado:              2026-11-15 chegando de novo em 2026-11-16
+
+######## 00:03:36  06 pipeline: carga diária 2x, refined, backfill de dt=2026-11-20 2x, refined final
+26/12/02 00:03:38 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:03:38 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:03:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                          (0 + 2) / 3][Stage 1:=======================================>                   (2 + 1) / 3]                                                                                [Stage 17:==============>                                           (2 + 2) / 8][Stage 17:=============================>                            (4 + 2) / 8][Stage 17:===========================================>              (6 + 2) / 8]                                                                                [Stage 34:>                                                         (0 + 2) / 3][Stage 34:===================>                                      (1 + 2) / 3][Stage 34:======================================>                   (2 + 1) / 3]                                                                                [Stage 37:>                                                         (0 + 2) / 2][Stage 37:=============================>                            (1 + 1) / 2]                                                                                00:03:50  job eda262-g10-job-trusted disparado: jr_ce0d8b271461e0082be6a46e09d468c8dbc7d4b8 
+00:03:50  job eda262-g10-job-trusted jr_ce0d8b271461e0082be6a46e09d468c8dbc7d4b8: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "diaria",
+  "dias": "todos",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 1429,
+  "duplicatas_removidas": 6096,
+  "linhas_gravadas_neste_run": 291400,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 291400,
+  "itens_distintos_na_tabela": 291400,
+  "pedidos_distintos_na_tabela": 123791,
+  "valor_total_itens": "19888091.40",
+  "itens_cancelados": 23614,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9871,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1614826.20",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_ce0d8b271461e0082be6a46e09d468c8dbc7d4b8"
+}
+26/12/02 00:03:51 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:03:51 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:03:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                          (0 + 2) / 3][Stage 1:===================>                                       (1 + 2) / 3]                                                                                [Stage 17:=============================>                            (4 + 2) / 8][Stage 17:===========================================>              (6 + 2) / 8]                                                                                [Stage 34:>                                                         (0 + 2) / 3][Stage 34:======================================>                   (2 + 1) / 3]                                                                                00:04:00  job eda262-g10-job-trusted disparado: jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254 
+00:04:00  job eda262-g10-job-trusted jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "diaria",
+  "dias": "todos",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 1429,
+  "duplicatas_removidas": 6096,
+  "linhas_gravadas_neste_run": 291400,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 291400,
+  "itens_distintos_na_tabela": 291400,
+  "pedidos_distintos_na_tabela": 123791,
+  "valor_total_itens": "19888091.40",
+  "itens_cancelados": 23614,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9871,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1614826.20",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254"
+}
+26/12/02 00:04:01 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:01 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 2:>                                                          (0 + 2) / 2]                                                                                [Stage 27:>                                                         (0 + 1) / 1]                                                                                00:04:06  job eda262-g10-job-refined disparado: jr_6aeb1bcfa8068792ef734ce41a1f53e6a3a17e58 
+00:04:06  job eda262-g10-job-refined jr_6aeb1bcfa8068792ef734ce41a1f53e6a3a17e58: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "completa",
+  "dias": "todos",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 291400,
+  "linhas_gravadas_neste_run": 300,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18273265.20",
+  "pedidos_somados": 217995,
+  "itens_somados": 267786,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3077252.40",
+        "pedidos_30d": 19479,
+        "ticket_medio_pedido": "157.98"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2193319.70",
+        "pedidos_30d": 13121,
+        "ticket_medio_pedido": "167.16"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1805946.00",
+        "pedidos_30d": 19736,
+        "ticket_medio_pedido": "91.51"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1578282.60",
+        "pedidos_30d": 34897,
+        "ticket_medio_pedido": "45.23"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "928271.50",
+        "pedidos_30d": 27083,
+        "ticket_medio_pedido": "34.28"
+      }
+    ]
+  },
+  "job_run_id": "jr_6aeb1bcfa8068792ef734ce41a1f53e6a3a17e58"
+}
+00:04:07  foto das partições ANTES do backfill de dt=2026-11-20
+26/12/02 00:04:08 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:08 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                          (0 + 2) / 3][Stage 1:===================>                                       (1 + 2) / 3]                                                                                [Stage 34:=============================>                            (1 + 1) / 2]                                                                                00:04:15  job eda262-g10-job-trusted disparado: jr_74d5df9c60a346cee0b5919b901c371ead31019a {"--DIAS":"2026-11-20"}
+00:04:15  job eda262-g10-job-trusted jr_74d5df9c60a346cee0b5919b901c371ead31019a: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 0,
+  "duplicatas_removidas": 28,
+  "linhas_gravadas_neste_run": 5594,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 292817,
+  "itens_distintos_na_tabela": 292817,
+  "pedidos_distintos_na_tabela": 124389,
+  "valor_total_itens": "19984773.30",
+  "itens_cancelados": 23711,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9911,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1621564.50",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_74d5df9c60a346cee0b5919b901c371ead31019a"
+}
+26/12/02 00:04:16 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:16 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+00:04:20  job eda262-g10-job-refined disparado: jr_b6fac45a9f9bf174ee785f90fd05ec4b6b838164 {"--DIAS":"2026-11-20"}
+00:04:20  job eda262-g10-job-refined jr_b6fac45a9f9bf174ee785f90fd05ec4b6b838164: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 5594,
+  "linhas_gravadas_neste_run": 5,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18363208.80",
+  "pedidos_somados": 219075,
+  "itens_somados": 269106,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  },
+  "job_run_id": "jr_b6fac45a9f9bf174ee785f90fd05ec4b6b838164"
+}
+trusted: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+refined: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+trusted dt=2026-11-20: 4177 -> 5594 linhas; outras partições com contagem alterada: 0
+BACKFILL OK
+00:04:20  foto das partições ANTES do backfill de dt=2026-11-20
+26/12/02 00:04:21 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:21 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                          (0 + 2) / 3][Stage 1:===================>                                       (1 + 2) / 3]                                                                                00:04:28  job eda262-g10-job-trusted disparado: jr_56dc73d59f8570cc82d0f4304ee9ecb797f241b9 {"--DIAS":"2026-11-20"}
+00:04:28  job eda262-g10-job-trusted jr_56dc73d59f8570cc82d0f4304ee9ecb797f241b9: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 0,
+  "duplicatas_removidas": 28,
+  "linhas_gravadas_neste_run": 5594,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 292817,
+  "itens_distintos_na_tabela": 292817,
+  "pedidos_distintos_na_tabela": 124389,
+  "valor_total_itens": "19984773.30",
+  "itens_cancelados": 23711,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9911,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1621564.50",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_56dc73d59f8570cc82d0f4304ee9ecb797f241b9"
+}
+26/12/02 00:04:29 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:29 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+00:04:33  job eda262-g10-job-refined disparado: jr_97e82fa763e9249301bda37f481999757f296e91 {"--DIAS":"2026-11-20"}
+00:04:34  job eda262-g10-job-refined jr_97e82fa763e9249301bda37f481999757f296e91: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "backfill",
+  "dias": "2026-11-20",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 5594,
+  "linhas_gravadas_neste_run": 5,
+  "particoes_gravadas_neste_run": 1,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18363208.80",
+  "pedidos_somados": 219075,
+  "itens_somados": 269106,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  },
+  "job_run_id": "jr_97e82fa763e9249301bda37f481999757f296e91"
+}
+trusted: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+refined: 59 arquivos Parquet fora de dt=2026-11-20/ com Key/ETag/LastModified idênticos
+trusted dt=2026-11-20: 5594 -> 5594 linhas; outras partições com contagem alterada: 0
+BACKFILL OK
+26/12/02 00:04:35 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:04:35 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:04:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 2:>                                                          (0 + 2) / 2]                                                                                [Stage 27:>                                                         (0 + 1) / 1]                                                                                00:04:41  job eda262-g10-job-refined disparado: jr_9700165c1a82f857518d7b9bbc2f87d9b696dca2 
+00:04:41  job eda262-g10-job-refined jr_9700165c1a82f857518d7b9bbc2f87d9b696dca2: SUCCEEDED
+{
+  "camada": "refined",
+  "carga": "completa",
+  "dias": "todos",
+  "data_referencia": "2026-11-30",
+  "itens_lidos_da_trusted": 292817,
+  "linhas_gravadas_neste_run": 300,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 300,
+  "particoes_na_tabela": 60,
+  "receita_total_sem_cancelados": "18363208.80",
+  "pedidos_somados": 219075,
+  "itens_somados": 269106,
+  "resposta": {
+    "periodo": [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    "linhas": [
+      {
+        "categoria": "dermocosmeticos",
+        "receita_30d": "3107203.40",
+        "pedidos_30d": 19659,
+        "ticket_medio_pedido": "158.06"
+      },
+      {
+        "categoria": "equipamentos",
+        "receita_30d": "2212516.30",
+        "pedidos_30d": 13225,
+        "ticket_medio_pedido": "167.30"
+      },
+      {
+        "categoria": "vitaminas",
+        "receita_30d": "1822206.60",
+        "pedidos_30d": 19915,
+        "ticket_medio_pedido": "91.50"
+      },
+      {
+        "categoria": "medicamentos",
+        "receita_30d": "1592905.10",
+        "pedidos_30d": 35239,
+        "ticket_medio_pedido": "45.20"
+      },
+      {
+        "categoria": "higiene",
+        "receita_30d": "938184.40",
+        "pedidos_30d": 27358,
+        "ticket_medio_pedido": "34.29"
+      }
+    ]
+  },
+  "job_run_id": "jr_9700165c1a82f857518d7b9bbc2f87d9b696dca2"
+}
+
+######## 00:04:41  07 consultas de demonstração por perfil
+--- negocio: pergunta_refined
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=negocio estado=OK DataScannedInBytes=53092 custo_usd=0.00005243 query_id=q-000009
+--- analista: pergunta_trusted
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=analista estado=OK DataScannedInBytes=900501 custo_usd=0.00005243 query_id=q-000010
+--- engenharia: pergunta_raw
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=engenharia estado=OK DataScannedInBytes=28909935 custo_usd=0.00014455 query_id=q-000011
+--- negocio tentando ler a trusted (deve ser RECUSADO)
+Insufficient Lake Formation permission(s) on itens_pedido (Database name: eda262_g10_farmacia_trusted)
+perfil=negocio estado=RECUSADO DataScannedInBytes=0 custo_usd=0.00005243 query_id=q-000012
+--- analista tentando ler cliente_id (deve ser RECUSADO)
+COLUMN_NOT_FOUND: Column 'cliente_id' cannot be resolved or requester is not authorized to access requested resources
+perfil=analista estado=RECUSADO DataScannedInBytes=0 custo_usd=0.00005243 query_id=q-000013
+
+######## 00:04:44  08 verifica.sh
+verifica.sh Parte 2 · conta 123456789012 · região us-east-1 · workspace prod
+
+== 0. Terraform: módulo, backend remoto S3 + DynamoDB e workspace
+PASSA  [0]  módulo lake_farmacia, state em s3://eda262-g10-terraform-state/env:/prod/parte-2/terraform.tfstate, lock DynamoDB eda262-g10-terraform-locks, workspace 'prod'
+
+== 1. Três camadas raw / trusted / refined
+PASSA  [1]  buckets eda262-g10-lake-raw, eda262-g10-lake-trusted, eda262-g10-lake-refined; databases eda262_g10_farmacia_{raw,trusted,refined}; 3 locais registrados no Lake Formation
+
+== 2. Nomenclatura eda262-g10- e tags obrigatórias (turma, grupo, projeto)
+PASSA  [2]  23 recursos (buckets, databases, jobs, workgroups, papéis, políticas, state e lock) com prefixo e as 3 tags
+
+== 3. Schema declarado no IaC, sem Crawler
+PASSA  [3]  tabelas declaradas em aws_glue_catalog_table, nenhum crawler: itens_pedido@eda262_g10_farmacia_raw=9col itens_pedido@eda262_g10_farmacia_trusted=11col receita_categoria_dia@eda262_g10_farmacia_refined=7col 
+
+== 4. Formato e partição: raw CSV por chegada; trusted e refined Parquet Snappy por dt
+PASSA  [4]  trusted: 60 arquivos .snappy.parquet em 60 partições dt (máx 1/pasta); refined: 60 em 60; partition projection ligada
+
+== 5. Limpeza raw -> trusted conferida no Athena (perfil engenharia)
+PASSA  [5]  292817 itens = 292817 item_id distintos (esperado 292817); 5 categorias normalizadas; quantidade mín 1; preço mín 6.90; 0 'null'; 0 data nula; 60 dias; 0 pedido em 2 datas; cancelados 8.1% dos itens
+
+== 6. Idempotência: executar de novo não muda a contagem
+PASSA  [6]  carga diária 2x: IGUAL 291400 291400 linhas; backfill 2x: IGUAL 292817 292817; refined 2x: IGUAL 300 300 linhas (relatórios dos jobs em s3://eda262-g10-artefatos/relatorios/)
+
+== 7. Backfill da partição dt=2026-11-20 sem afetar as demais
+PASSA  [7]  dt=2026-11-20: 4177 -> 5594 itens (recuperou o lote fora da janela); 0 de 59 outras partições alteradas; Athena confirma 5594 sem duplicata
+
+== 8. Meta de custo por consulta (DataScannedInBytes no Athena)
+PASSA  [8]  refined leu 53092 B (meta 131072); trusted 900501 B (meta 3145728); raw CSV 28909935 B; redução raw->refined 544.5x; teto do workgroup negocio 10 MiB
+       custo: {"raw": {"bytes": 28909935, "custo_usd": 0.00014455}, "trusted": {"bytes": 900501, "meta_bytes": 3145728, "custo_usd": 5.243e-05}, "refined": {"bytes": 53092, "meta_bytes": 131072, "custo_usd": 5.243e-05}, "reducao_raw_para_refined": 544.5, "reducao_raw_para_trusted": 32.1, "preco": "US$ 5,00 por TB lido, m\u00ednimo de 10 MB por consulta"}
+
+== 9. Resposta da pergunta de negócio (2026-11-01 a 2026-11-30)
+       dermocosmeticos	3107203.40	19659	158.06
+       equipamentos	2212516.30	13225	167.30
+       vitaminas	1822206.60	19915	91.50
+       medicamentos	1592905.10	35239	45.20
+       higiene	938184.40	27358	34.29
+PASSA  [9]  refined, trusted e raw dão a mesma resposta, igual à verdade do gerador (receita sem cancelados; ticket = receita / pedidos distintos)
+
+== 10. Lake Formation: permissão por camada, acesso permitido e negado
+PASSA  [10]  IAM_ALLOWED_PRINCIPALS revogado nos 3 databases e 3 tabelas; negocio: refined=OK trusted=RECUSADO raw=RECUSADO s3_direto=RECUSADO | analista: trusted=OK(292817) cliente_id=RECUSADO raw=RECUSADO refined=OK | engenharia: raw=OK(305645 linhas)
+
+== 11. Contrato da refined no catálogo
+PASSA  [11]  descrição com 103 caracteres, dono/grão/atualização/data_referencia nos parâmetros, comentário nas 8 colunas (inclui dt)
+
+== 12. Documentação
+PASSA  [12]  DECISOES.md cobre grão, chaves, partição, formato, custo, idempotência, backfill e Lake Formation; README.md presente
+       marcadores [PENDENTE MEDIÇÃO AWS] restantes no DECISOES.md: 9 (preencha com parte-2/scripts/atualizar_numeros_aws.py)
+
+evidência: conta=123456789012 workspace=prod trusted=292817 itens backfill_dt=2026-11-20:4177->5594 bytes_refined=53092 bytes_trusted=900501 bytes_raw=28909935
+       falta rodar depois do destroy: ./verificacao/verifica.sh --pos-destroy
+
+RESULTADO: 13 PASSA | 0 FALHA   (região us-east-1, 2026-12-02T03:04:52Z)
+stack mantida (--manter). Para destruir: <repo>/parte-2/executar-tudo-e-coletar-evidencias.sh --somente-destroy
+
+######## 00:04:52  12 resumo e números no DECISOES.md
+<python> can't open file '<repo>/parte-2/scripts/atualizar_numeros_aws.py': [Errno 2] No such file or directory
+
+verifica.sh terminou com código 0. Evidências em <repo>/evidencias/aws

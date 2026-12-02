@@ -1,0 +1,29 @@
+$ terraform version
+Terraform v1.17.2
+
+$ terraform fmt -check -recursive
+(sem diferenças)
+
+$ TF_WORKSPACE=prod terraform validate
+Success! The configuration is valid.
+
+
+$ TF_WORKSPACE=prod terraform test
+tests/plano.tftest.hcl... in progress
+  run "nomes_seguem_o_guia_no_workspace_prod"... pass
+  run "sufixo_para_conta_alternativa"... pass
+  run "sufixo_invalido_e_recusado"... pass
+  run "sql_da_pergunta_renderizado_com_data_fixa"... pass
+  run "lake_formation_por_camada"... pass
+  run "analista_sem_cliente_id_e_obrigatorio"... pass
+tests/plano.tftest.hcl... tearing down
+tests/plano.tftest.hcl... pass
+
+Success! 6 passed, 0 failed.
+
+$ cd ../../bootstrap && terraform fmt -check && terraform validate
+Success! The configuration is valid.
+
+
+$ cd ../parte-1 && terraform fmt -check -recursive
+(sem diferenças)

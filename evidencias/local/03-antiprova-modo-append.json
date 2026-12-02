@@ -1,0 +1,7 @@
+{
+  "descricao": "mesma carga com MODO=append, executada 2 vezes em um destino separado",
+  "linhas_apos_execucao_1": 291400,
+  "itens_distintos_apos_execucao_1": 291400,
+  "linhas_apos_execucao_2": 582800,
+  "itens_distintos_apos_execucao_2": 291400
+}

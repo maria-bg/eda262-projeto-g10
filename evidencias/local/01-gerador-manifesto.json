@@ -1,0 +1,156 @@
+{
+  "seed": 42,
+  "data_referencia": "2026-11-30",
+  "deterministico": true,
+  "problemas_plantados": {
+    "dia_lote_atrasado_na_janela": "2026-11-27",
+    "dia_lote_fora_da_janela": "2026-11-20",
+    "dia_arquivo_reenviado": "2026-11-15",
+    "chegada_dos_lotes_atrasados": "2026-11-30",
+    "chegada_do_reenvio": "2026-11-16"
+  },
+  "raw": {
+    "arquivos": 63,
+    "bytes": 28909935,
+    "linhas": 305645,
+    "pedidos_gerados": 125268,
+    "itens_gerados": 299416,
+    "sujeiras_por_linha": {
+      "categoria_variante": 18223,
+      "data_br": 12387,
+      "preco_invalido": 3078,
+      "preco_virgula": 15116,
+      "produto_null": 4730,
+      "quantidade_invalida": 3642,
+      "status_variante": 2925
+    },
+    "linhas_duplicadas_no_mesmo_arquivo": 1470,
+    "linhas_do_reenvio": 4759
+  },
+  "esperado": {
+    "carga_diaria": {
+      "linhas_lidas_da_raw": 305645,
+      "descartes": {
+        "preco_invalido": 3078,
+        "quantidade_invalida": 3642
+      },
+      "fora_da_janela": 1429,
+      "duplicatas_removidas": 6096,
+      "linhas_gravadas_neste_run": 291400,
+      "particoes_gravadas_neste_run": 60
+    },
+    "backfill": {
+      "linhas_lidas_da_raw": 305645,
+      "descartes": {
+        "preco_invalido": 3078,
+        "quantidade_invalida": 3642
+      },
+      "fora_da_janela": 0,
+      "duplicatas_removidas": 28,
+      "linhas_gravadas_neste_run": 5594,
+      "particoes_gravadas_neste_run": 1
+    },
+    "resposta_apos_carga_diaria": {
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "linhas": [
+        {
+          "categoria": "dermocosmeticos",
+          "receita_30d": "3077252.40",
+          "pedidos_30d": 19479,
+          "ticket_medio_pedido": "157.98"
+        },
+        {
+          "categoria": "equipamentos",
+          "receita_30d": "2193319.70",
+          "pedidos_30d": 13121,
+          "ticket_medio_pedido": "167.16"
+        },
+        {
+          "categoria": "vitaminas",
+          "receita_30d": "1805946.00",
+          "pedidos_30d": 19736,
+          "ticket_medio_pedido": "91.51"
+        },
+        {
+          "categoria": "medicamentos",
+          "receita_30d": "1578282.60",
+          "pedidos_30d": 34897,
+          "ticket_medio_pedido": "45.23"
+        },
+        {
+          "categoria": "higiene",
+          "receita_30d": "928271.50",
+          "pedidos_30d": 27083,
+          "ticket_medio_pedido": "34.28"
+        }
+      ]
+    },
+    "resposta_final": {
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "linhas": [
+        {
+          "categoria": "dermocosmeticos",
+          "receita_30d": "3107203.40",
+          "pedidos_30d": 19659,
+          "ticket_medio_pedido": "158.06"
+        },
+        {
+          "categoria": "equipamentos",
+          "receita_30d": "2212516.30",
+          "pedidos_30d": 13225,
+          "ticket_medio_pedido": "167.30"
+        },
+        {
+          "categoria": "vitaminas",
+          "receita_30d": "1822206.60",
+          "pedidos_30d": 19915,
+          "ticket_medio_pedido": "91.50"
+        },
+        {
+          "categoria": "medicamentos",
+          "receita_30d": "1592905.10",
+          "pedidos_30d": 35239,
+          "ticket_medio_pedido": "45.20"
+        },
+        {
+          "categoria": "higiene",
+          "receita_30d": "938184.40",
+          "pedidos_30d": 27358,
+          "ticket_medio_pedido": "34.29"
+        }
+      ]
+    }
+  },
+  "trusted_esperada": {
+    "trusted_apos_carga_diaria": {
+      "linhas": 291400,
+      "particoes": 60,
+      "pedidos_distintos": 123791,
+      "valor_total_itens": "19888091.40",
+      "itens_cancelados": 23614,
+      "pct_itens_cancelados": 8.1,
+      "pedidos_cancelados": 9871,
+      "pct_pedidos_cancelados": 7.97,
+      "valor_cancelado": "1614826.20",
+      "pct_valor_cancelado": 8.12
+    },
+    "trusted_apos_backfill": {
+      "linhas": 292817,
+      "particoes": 60,
+      "pedidos_distintos": 124389,
+      "valor_total_itens": "19984773.30",
+      "itens_cancelados": 23711,
+      "pct_itens_cancelados": 8.1,
+      "pedidos_cancelados": 9911,
+      "pct_pedidos_cancelados": 7.97,
+      "valor_cancelado": "1621564.50",
+      "pct_valor_cancelado": 8.11
+    }
+  }
+}

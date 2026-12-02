@@ -1,0 +1,51 @@
+26/12/02 00:03:51 WARN Utils: Your hostname, MacBook-Pro-de-Claudio.local resolves to a loopback address: 127.0.0.1; using 192.168.1.101 instead (on interface en0)
+26/12/02 00:03:51 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 00:03:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                          (0 + 2) / 3][Stage 1:===================>                                       (1 + 2) / 3]                                                                                [Stage 17:=============================>                            (4 + 2) / 8][Stage 17:===========================================>              (6 + 2) / 8]                                                                                [Stage 34:>                                                         (0 + 2) / 3][Stage 34:======================================>                   (2 + 1) / 3]                                                                                00:04:00  job eda262-g10-job-trusted disparado: jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254 
+00:04:00  job eda262-g10-job-trusted jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254: SUCCEEDED
+{
+  "camada": "trusted",
+  "carga": "diaria",
+  "dias": "todos",
+  "modo": "sobrescrever",
+  "chave_dedup": "item_id",
+  "janela_atraso_dias": 3,
+  "linhas_lidas_da_raw": 305645,
+  "descartes": {
+    "preco_invalido": 3078,
+    "quantidade_invalida": 3642
+  },
+  "conversoes": {
+    "categoria_normalizada": 18223,
+    "data_convertida": 12387,
+    "preco_virgula": 15910,
+    "produto_null": 4730,
+    "status_normalizado": 2925
+  },
+  "fora_da_janela": 1429,
+  "duplicatas_removidas": 6096,
+  "linhas_gravadas_neste_run": 291400,
+  "particoes_gravadas_neste_run": 60,
+  "linhas_na_tabela": 291400,
+  "itens_distintos_na_tabela": 291400,
+  "pedidos_distintos_na_tabela": 123791,
+  "valor_total_itens": "19888091.40",
+  "itens_cancelados": 23614,
+  "pct_itens_cancelados": 8.1,
+  "pedidos_cancelados": 9871,
+  "pct_pedidos_cancelados": 7.97,
+  "valor_cancelado": "1614826.20",
+  "pedidos_em_mais_de_um_dt": 0,
+  "categorias": [
+    "dermocosmeticos",
+    "equipamentos",
+    "higiene",
+    "medicamentos",
+    "vitaminas"
+  ],
+  "particoes_na_tabela": 60,
+  "ok": true,
+  "job_run_id": "jr_4436e7c93efce3f8cd882fdd3915f593f8fd0254"
+}

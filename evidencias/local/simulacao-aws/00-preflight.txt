@@ -1,0 +1,8 @@
+data_execucao_utc=2026-12-02T03:03:31Z
+conta=123456789012
+arn=arn:aws:iam::123456789012:user/simulado
+regiao=us-east-1
+workspace=prod
+aws-cli/2.simulado Python/3 simulador-local
+Terraform v1.simulado
+Python 3.15.2

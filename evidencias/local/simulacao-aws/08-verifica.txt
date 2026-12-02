@@ -1,0 +1,52 @@
+verifica.sh Parte 2 · conta 123456789012 · região us-east-1 · workspace prod
+
+== 0. Terraform: módulo, backend remoto S3 + DynamoDB e workspace
+PASSA  [0]  módulo lake_farmacia, state em s3://eda262-g10-terraform-state/env:/prod/parte-2/terraform.tfstate, lock DynamoDB eda262-g10-terraform-locks, workspace 'prod'
+
+== 1. Três camadas raw / trusted / refined
+PASSA  [1]  buckets eda262-g10-lake-raw, eda262-g10-lake-trusted, eda262-g10-lake-refined; databases eda262_g10_farmacia_{raw,trusted,refined}; 3 locais registrados no Lake Formation
+
+== 2. Nomenclatura eda262-g10- e tags obrigatórias (turma, grupo, projeto)
+PASSA  [2]  23 recursos (buckets, databases, jobs, workgroups, papéis, políticas, state e lock) com prefixo e as 3 tags
+
+== 3. Schema declarado no IaC, sem Crawler
+PASSA  [3]  tabelas declaradas em aws_glue_catalog_table, nenhum crawler: itens_pedido@eda262_g10_farmacia_raw=9col itens_pedido@eda262_g10_farmacia_trusted=11col receita_categoria_dia@eda262_g10_farmacia_refined=7col 
+
+== 4. Formato e partição: raw CSV por chegada; trusted e refined Parquet Snappy por dt
+PASSA  [4]  trusted: 60 arquivos .snappy.parquet em 60 partições dt (máx 1/pasta); refined: 60 em 60; partition projection ligada
+
+== 5. Limpeza raw -> trusted conferida no Athena (perfil engenharia)
+PASSA  [5]  292817 itens = 292817 item_id distintos (esperado 292817); 5 categorias normalizadas; quantidade mín 1; preço mín 6.90; 0 'null'; 0 data nula; 60 dias; 0 pedido em 2 datas; cancelados 8.1% dos itens
+
+== 6. Idempotência: executar de novo não muda a contagem
+PASSA  [6]  carga diária 2x: IGUAL 291400 291400 linhas; backfill 2x: IGUAL 292817 292817; refined 2x: IGUAL 300 300 linhas (relatórios dos jobs em s3://eda262-g10-artefatos/relatorios/)
+
+== 7. Backfill da partição dt=2026-11-20 sem afetar as demais
+PASSA  [7]  dt=2026-11-20: 4177 -> 5594 itens (recuperou o lote fora da janela); 0 de 59 outras partições alteradas; Athena confirma 5594 sem duplicata
+
+== 8. Meta de custo por consulta (DataScannedInBytes no Athena)
+PASSA  [8]  refined leu 53092 B (meta 131072); trusted 900501 B (meta 3145728); raw CSV 28909935 B; redução raw->refined 544.5x; teto do workgroup negocio 10 MiB
+       custo: {"raw": {"bytes": 28909935, "custo_usd": 0.00014455}, "trusted": {"bytes": 900501, "meta_bytes": 3145728, "custo_usd": 5.243e-05}, "refined": {"bytes": 53092, "meta_bytes": 131072, "custo_usd": 5.243e-05}, "reducao_raw_para_refined": 544.5, "reducao_raw_para_trusted": 32.1, "preco": "US$ 5,00 por TB lido, m\u00ednimo de 10 MB por consulta"}
+
+== 9. Resposta da pergunta de negócio (2026-11-01 a 2026-11-30)
+       dermocosmeticos	3107203.40	19659	158.06
+       equipamentos	2212516.30	13225	167.30
+       vitaminas	1822206.60	19915	91.50
+       medicamentos	1592905.10	35239	45.20
+       higiene	938184.40	27358	34.29
+PASSA  [9]  refined, trusted e raw dão a mesma resposta, igual à verdade do gerador (receita sem cancelados; ticket = receita / pedidos distintos)
+
+== 10. Lake Formation: permissão por camada, acesso permitido e negado
+PASSA  [10]  IAM_ALLOWED_PRINCIPALS revogado nos 3 databases e 3 tabelas; negocio: refined=OK trusted=RECUSADO raw=RECUSADO s3_direto=RECUSADO | analista: trusted=OK(292817) cliente_id=RECUSADO raw=RECUSADO refined=OK | engenharia: raw=OK(305645 linhas)
+
+== 11. Contrato da refined no catálogo
+PASSA  [11]  descrição com 103 caracteres, dono/grão/atualização/data_referencia nos parâmetros, comentário nas 8 colunas (inclui dt)
+
+== 12. Documentação
+PASSA  [12]  DECISOES.md cobre grão, chaves, partição, formato, custo, idempotência, backfill e Lake Formation; README.md presente
+       marcadores [PENDENTE MEDIÇÃO AWS] restantes no DECISOES.md: 9 (preencha com parte-2/scripts/atualizar_numeros_aws.py)
+
+evidência: conta=123456789012 workspace=prod trusted=292817 itens backfill_dt=2026-11-20:4177->5594 bytes_refined=53092 bytes_trusted=900501 bytes_raw=28909935
+       falta rodar depois do destroy: ./verificacao/verifica.sh --pos-destroy
+
+RESULTADO: 13 PASSA | 0 FALHA   (região us-east-1, 2026-12-02T03:04:52Z)

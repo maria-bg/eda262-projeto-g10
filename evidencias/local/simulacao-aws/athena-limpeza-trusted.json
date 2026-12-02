@@ -1,0 +1,15 @@
+{
+    "QueryExecution": {
+        "QueryExecutionId": "q-000014",
+        "Query": "SELECT count(*), count(DISTINCT item_id), count(DISTINCT categoria),\n sum(CASE WHEN categoria <> lower(trim(categoria)) THEN 1 ELSE 0 END), min(quantidade), min(preco_unitario),\n sum(CASE WHEN lower(produto_nome) = 'null' THEN 1 ELSE 0 END), sum(CASE WHEN data_pedido IS NULL THEN 1 ELSE 0 END),\n count(DISTINCT dt), round(100.0 * sum(CASE WHEN status_pagamento = 'cancelado' THEN 1 ELSE 0 END) / count(*), 2)\n FROM eda262_g10_farmacia_trusted.itens_pedido",
+        "WorkGroup": "eda262-g10-wg-engenharia",
+        "Status": {
+            "State": "SUCCEEDED"
+        },
+        "Statistics": {
+            "DataScannedInBytes": 2443033,
+            "EngineExecutionTimeInMillis": 321,
+            "TotalExecutionTimeInMillis": 456
+        }
+    }
+}

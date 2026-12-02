@@ -1,0 +1,10 @@
+{
+  "particao_reprocessada": "dt=2026-11-20",
+  "linhas_antes": 4177,
+  "linhas_depois": 5594,
+  "linhas_recuperadas_fora_da_janela": 1417,
+  "particoes_com_arquivos_identicos_sha256": 59,
+  "particoes_total": 60,
+  "hash_alvo_antes": "2f9923d2bacb0a1d15010615fdc39873acdb49582d6db6be83d92a5978e3731e",
+  "hash_alvo_depois": "90e1f08f7733f33faf04623c9c67030965d5a46de6b1377dbb3f6b9bc7183903"
+}

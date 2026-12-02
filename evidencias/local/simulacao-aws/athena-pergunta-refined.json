@@ -1,0 +1,15 @@
+{
+    "QueryExecution": {
+        "QueryExecutionId": "q-000017",
+        "Query": "SELECT categoria,\n       CAST(SUM(receita) AS DECIMAL(14,2)) AS receita_30d,\n       SUM(pedidos) AS pedidos_30d,\n       CAST(ROUND(SUM(receita) / SUM(pedidos), 2) AS DECIMAL(10,2)) AS ticket_medio_pedido\nFROM eda262_g10_farmacia_refined.receita_categoria_dia\nWHERE dt BETWEEN '2026-11-01' AND '2026-11-30'\nGROUP BY categoria\nORDER BY receita_30d DESC",
+        "WorkGroup": "eda262-g10-wg-negocio",
+        "Status": {
+            "State": "SUCCEEDED"
+        },
+        "Statistics": {
+            "DataScannedInBytes": 53092,
+            "EngineExecutionTimeInMillis": 321,
+            "TotalExecutionTimeInMillis": 456
+        }
+    }
+}

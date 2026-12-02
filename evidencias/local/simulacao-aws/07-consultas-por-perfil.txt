@@ -1,0 +1,27 @@
+--- negocio: pergunta_refined
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=negocio estado=OK DataScannedInBytes=53092 custo_usd=0.00005243 query_id=q-000009
+--- analista: pergunta_trusted
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=analista estado=OK DataScannedInBytes=900501 custo_usd=0.00005243 query_id=q-000010
+--- engenharia: pergunta_raw
+dermocosmeticos	3107203.40	19659	158.06
+equipamentos	2212516.30	13225	167.30
+vitaminas	1822206.60	19915	91.50
+medicamentos	1592905.10	35239	45.20
+higiene	938184.40	27358	34.29
+perfil=engenharia estado=OK DataScannedInBytes=28909935 custo_usd=0.00014455 query_id=q-000011
+--- negocio tentando ler a trusted (deve ser RECUSADO)
+Insufficient Lake Formation permission(s) on itens_pedido (Database name: eda262_g10_farmacia_trusted)
+perfil=negocio estado=RECUSADO DataScannedInBytes=0 custo_usd=0.00005243 query_id=q-000012
+--- analista tentando ler cliente_id (deve ser RECUSADO)
+COLUMN_NOT_FOUND: Column 'cliente_id' cannot be resolved or requester is not authorized to access requested resources
+perfil=analista estado=RECUSADO DataScannedInBytes=0 custo_usd=0.00005243 query_id=q-000013
