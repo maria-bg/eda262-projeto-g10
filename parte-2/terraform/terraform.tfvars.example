@@ -1,0 +1,11 @@
+sufixo_bucket = ""
+
+data_referencia    = "2026-11-30"
+janela_atraso_dias = 3
+modo_escrita       = "sobrescrever"
+chave_dedup        = "item_id"
+
+meta_bytes_refined = 131072
+meta_bytes_trusted = 3145728
+
+colunas_ocultas_analista = ["cliente_id"]
