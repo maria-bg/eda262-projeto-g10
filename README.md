@@ -47,7 +47,7 @@ verificacao/verifica.sh           script de aceite: PASSA/FALHA por critério
 ## Pré-requisitos
 
 - AWS CLI v2 com um perfil de conta ativa, usuário ou papel IAM com `AdministratorAccess` (não o root: o root não pode ser administrador do Lake Formation).
-- Terraform ≥ 1.5 (testado com 1.17), Python 3.9+ (só biblioteca padrão para os scripts que falam com a AWS), bash.
+- Terraform ≥ 1.6 (testado com 1.17; a Parte 1 aceita ≥ 1.5), Python 3.9+ (só biblioteca padrão para os scripts que falam com a AWS), bash.
 - Só para a validação local: `uv`, Java 17 e o venv de `parte-2/local/preparar-ambiente.sh`.
 
 ```bash
@@ -138,8 +138,8 @@ Gera a massa (63 arquivos, 305.645 linhas, 27,6 MiB) e envia para `s3://eda262-g
 ### 7. Consultas por perfil
 
 ```bash
-./parte-2/como.sh negocio pergunta_refined        # a resposta, lendo ~53 KB
-./parte-2/como.sh analista pergunta_trusted       # mesma resposta, lendo ~0,9 MB
+./parte-2/como.sh negocio pergunta_refined        # a resposta, lendo 6.764 B (~6,6 KiB) no Athena real
+./parte-2/como.sh analista pergunta_trusted       # mesma resposta, lendo 821.149 B (~0,82 MB)
 ./parte-2/como.sh engenharia pergunta_raw         # mesma resposta limpando o CSV em SQL, ~28,9 MB
 ./parte-2/como.sh negocio "SELECT count(*) FROM eda262_g10_farmacia_trusted.itens_pedido"         # RECUSADO
 ./parte-2/como.sh analista "SELECT cliente_id FROM eda262_g10_farmacia_trusted.itens_pedido LIMIT 1" # RECUSADO
@@ -206,7 +206,7 @@ parte-2/.venv/bin/python parte-2/local/validar_local.py      # 17 critérios, ~1
 | Workspace | `prod` (nomes exatos do guia); `dev` acrescenta `-dev` |
 | Tags | `turma = eda262`, `grupo = g10`, `projeto = engenharia-de-dados` (+ `ambiente`, `cenario`) |
 
-Nunca versionamos `*.tfstate`, `backend.hcl`, `*.auto.tfvars`, `terraform.tfvars` nem credenciais (ver `.gitignore`).
+Nunca versionamos `*.tfstate`, credenciais, `backend.hcl`, `*.auto.tfvars` nem `terraform.tfvars` (ver `.gitignore`). Duas exceções intencionais, sem segredo nenhum: `parte-1/terraform.tfvars` (só turma, grupo e região, já versionado na AV1) e `evidencias/aws/03-backend.hcl` (cópia do backend usado na execução real, com nome de bucket, chave, região e tabela de lock, guardada como evidência).
 
 ## Parte 1 (AV1, mantida como referência)
 

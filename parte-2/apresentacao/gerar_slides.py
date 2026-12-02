@@ -49,6 +49,14 @@ def numeros():
     custo_aws = ler("evidencias/aws/custo-athena.json")
     verifica_aws = (RAIZ / "evidencias/aws/08-verifica.txt")
     resultado_aws = re.findall(r"RESULTADO: (\d+) PASSA \| (\d+) FALHA", verifica_aws.read_text()) if verifica_aws.exists() else []
+    recursos = {}
+    for chave, arquivo, verbo in (("apply", "04-terraform-apply.txt", "added"), ("destroy", "09-terraform-destroy.txt", "destroyed"),
+                                  ("boot_apply", "03-bootstrap-apply.txt", "added"), ("boot_destroy", "10-bootstrap-destroy.txt", "destroyed")):
+        arq = RAIZ / "evidencias/aws" / arquivo
+        achado = re.search(rf"Resources: (\d+) {verbo}", arq.read_text()) if arq.exists() else None
+        recursos[chave] = int(achado.group(1)) if achado else None
+    pos = [RAIZ / "evidencias/aws" / n for n in ("09-verifica-pos-destroy.txt", "10-verifica-pos-destroy-com-bootstrap.txt")]
+    pos_ok = all(a.exists() and "RESULTADO: 1 PASSA | 0 FALHA" in a.read_text() for a in pos)
     if custo_aws and custo_aws["refined"]["bytes"]:
         bytes_consulta = {c: custo_aws[c]["bytes"] for c in ("raw", "trusted", "refined")}
         fonte_bytes = "DataScannedInBytes medido no Athena"
@@ -59,6 +67,7 @@ def numeros():
         "esperado": esperado, "custo_local": custo_local, "particoes": particoes, "antiprova": antiprova,
         "passa_local": passa_local.groups() if passa_local else ("?", "?"),
         "resultado_aws": resultado_aws[-1] if resultado_aws else None,
+        "recursos": recursos, "pos_destroy_ok": pos_ok,
         "bytes": bytes_consulta, "fonte_bytes": fonte_bytes,
         "sufixo_bytes": "" if custo_aws and custo_aws["refined"]["bytes"] else " (estimativa local)",
     }
@@ -225,7 +234,7 @@ def grafico_barras(slide, x, y, w, h, categorias, valores, rotulos, cores, maxim
         rotulo.text_frame.text = rotulos[i]
         rotulo.position = XL_LABEL_POSITION.OUTSIDE_END
         for run in rotulo.text_frame.paragraphs[0].runs:
-            estilo_run(run, 14, TEXTO, i == 0 or cor == LARANJA)
+            estilo_run(run, 14, TEXTO, cor == LARANJA)
     return ch
 
 
@@ -305,24 +314,37 @@ def construir(dados):
         p.runs[-1].text = desc
 
     if dados["resultado_aws"]:
-        status = f"verifica.sh na AWS: **{dados['resultado_aws'][0]} PASSA, {dados['resultado_aws'][1]} FALHA**; destroy sem órfão (critério 13)"
+        status = f"verifica.sh na AWS: **{dados['resultado_aws'][0]} PASSA, {dados['resultado_aws'][1]} FALHA** (critérios 0 a 12)"
     else:
         status = ("verifica.sh na AWS: [PENDENTE MEDIÇÃO AWS] (conta da turma fora do ar); "
                   f"validação local **{dados['passa_local'][0]}/{int(dados['passa_local'][0]) + int(dados['passa_local'][1])} PASSA** e simulação **13/13**")
-    s = deck.slide("Demo: do zero ao destroy com um comando",
-                   "1:20 a 2:00. Mostrar o terminal ou a evidência gravada: apply, a consulta da refined com bytes e custo, "
-                   "o verifica.sh e o destroy. Se a conta estiver no ar, rodar como.sh negocio pergunta_refined ao vivo.")
+    rc = dados["recursos"]
+    real = bool(dados["resultado_aws"] and rc["apply"] and rc["destroy"])
+    notas_demo = ("1:20 a 2:00. Mostrar a evidência gravada (evidencias/aws/08-verifica.txt e RESUMO.md): apply, a consulta da refined "
+                  "com bytes e custo, o verifica.sh e o destroy. ")
+    if real:
+        notas_demo += ("Rodamos em 02/12/2026 numa conta AWS alternativa, porque a conta da turma estava fora do ar "
+                       "(InvalidClientTokenId). Por isso os buckets têm o sufixo -298003: os nomes do guia ainda pertencem à conta antiga. "
+                       "Todo o resto está entregue e gravado em evidencias/aws/.")
+    s = deck.slide("Demo: do zero ao destroy com um comando", notas_demo)
     cmd = retangulo(s, 0.75, 1.7, 11.85, 0.75, preenchimento=FUNDO_SUAVE)
     texto_em(cmd, [("./parte-2/executar-tudo-e-coletar-evidencias.sh", 20, TEXTO, True)], alinhamento=PP_ALIGN.LEFT)
     cmd.text_frame.margin_left = Inches(0.3)
     for run in cmd.text_frame.paragraphs[0].runs:
         run.font.name = "Courier New"
+    if real:
+        etapas = f"Apply: **{rc['apply']} recursos** (workspace prod) + {rc['boot_apply']} do bootstrap → carga → jobs 2x → backfill 2x → consultas"
+        final = (f"Destroy: **{rc['destroy']}/{rc['apply']} + {rc['boot_destroy']}** do bootstrap; --pos-destroy "
+                 f"{'**PASSA**, **0 órfãos**' if dados['pos_destroy_ok'] else 'FALHA'}")
+    else:
+        etapas = "Bootstrap → apply (workspace prod) → carga da raw → jobs 2x → backfill 2x → consultas → destroy"
+        final = "Tudo gravado em evidencias/aws/ e os números AWS entram sozinhos no DECISOES.md"
     topicos(s, [
-        "Bootstrap → apply (workspace prod) → carga da raw → jobs 2x → backfill 2x → consultas → destroy",
+        etapas,
         f"Consulta da refined como **negocio**: {br(by['refined'])} bytes lidos{dados['sufixo_bytes']}, US$ 0,0000524 (mínimo de 10 MB)",
         "Acesso negado provado: negocio na trusted e analista em cliente_id são **RECUSADOS**",
         status,
-        "Tudo gravado em evidencias/aws/ e os números AWS entram sozinhos no DECISOES.md",
+        final,
     ], y=2.75, h=4.0, tamanho=18, espaco=12)
 
     s = deck.slide(f"Limpeza: {br(e['raw']['linhas'])} linhas viram {br(tf_['linhas'])} itens",
@@ -354,7 +376,7 @@ def construir(dados):
         f"Receita de 30 dias: **R$ {br(sum(receitas) / 1e6, 2)} mi**, sem cancelados",
         f"Maior ticket: equipamentos, **R$ {br(float(eq['ticket_medio_pedido']), 2)}** por pedido",
         f"Medicamentos: mais pedidos ({br(med['pedidos_30d'])}), ticket de R$ {br(float(med['ticket_medio_pedido']), 2)}",
-        "Ticket **por pedido**; a AV1 calculava por item (8% a 35% menor)",
+        "Ticket **por pedido**; a AV1 calculava por item (8% a 26% menor)",
         "Mesma resposta nas 3 camadas",
     ], x=8.0, y=1.9, w=4.7, tamanho=16, espaco=12)
 
@@ -363,7 +385,7 @@ def construir(dados):
                    "Parquet lê só as colunas usadas; a partição por dia do pedido lê só 30 de 60 dias; a refined já vem agregada.")
     grafico_barras(s, 0.6, 1.55, 7.0, 4.6, ["raw (CSV)", "trusted (Parquet)", "refined (Parquet)"],
                    [by["raw"], by["trusted"], by["refined"]],
-                   [f"{br(by['raw'] / 1e6, 1)} MB", f"{br(by['trusted'] / 1e6, 2)} MB", f"{br(by['refined'] / 1e3, 0)} KB"],
+                   [f"{br(by['raw'] / 1e6, 1)} MB", f"{br(by['trusted'] / 1e6, 2)} MB", f"{br(by['refined'] / 1e3, 1)} KB"],
                    [CINZA_CLARO, CINZA_CLARO, LARANJA], maximo=by["raw"] * 1.35)
     tf = caixa_texto(s, 0.75, 6.25, 7.0, 0.5)
     estilo_run(tf.paragraphs[0].add_run(), 11, CINZA)

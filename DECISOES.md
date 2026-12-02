@@ -146,7 +146,7 @@ Na AWS o `verifica.sh` compara os relatórios das duas últimas execuções grav
 - Lote de **2026-11-27** chegando em **2026-11-30** (atraso 3): aceito, entra sozinho na carga diária.
 - Lote de **2026-11-20** chegando em **2026-11-30** (atraso 10): **1.429** linhas ficam fora da janela e só o backfill recupera.
 
-**Trade-off.** Janela maior pegaria o lote de 10 dias, mas faria toda carga diária reescrever mais partições já publicadas; com 3 dias a carga diária reescreve só o que é recente e o caso raro vira backfill explícito, rastreável no relatório (`fora_da_janela`).
+**Trade-off.** A janela é o prazo de **aceite automático**: até 3 dias de atraso o item entra sozinho na carga diária; acima disso ele fica em `fora_da_janela` no relatório e só entra por um backfill explícito e auditado. Uma janela maior aceitaria em silêncio correções tardias em dias já publicados e consumidos. Simplificação didática assumida: com `--DIAS todos` a carga diária relê a raw inteira e reescreve as 60 partições, o que custa pouco com 28,9 MB; em produção ela processaria só as partições dos últimos dias de chegada.
 
 ## D12 · Backfill de uma partição
 
@@ -214,7 +214,7 @@ Dermocosméticos lidera a receita; equipamentos tem o maior ticket (poucos itens
 
 | Evidência | Arquivo |
 |---|---|
-| Validação local (16 critérios) | `evidencias/local/00-resumo-validacao-local.md` e `01` a `08` |
+| Validação local (17 critérios) | `evidencias/local/00-resumo-validacao-local.md` e `01` a `08` |
 | `terraform validate` / `terraform test` | `evidencias/local/09-terraform.txt` |
 | Orquestrador completo contra o simulador local de AWS | `evidencias/local/simulacao-aws/` |
 | Execução real na AWS (apply, jobs, Athena com bytes e custo, verifica, destroy) | `evidencias/aws/` (gravado pelo orquestrador) |
