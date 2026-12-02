@@ -535,7 +535,7 @@ def construir(dados):
 
     # 9. VALIDAÇÃO REAL NA AWS — 4 colunas abertas, sem caixas pesadas
     notas_aws = (
-        "4:05 a 4:35. Executamos o ciclo completo na AWS em 02/12/2026 com um único script automatizado. Como leva cerca "
+        "4:05 a 4:35. Executamos o ciclo completo na AWS com um único script automatizado. Como leva cerca "
         "de 25 minutos, trazemos todas as saídas salvas em evidencias/aws/. "
     )
     if real:
@@ -548,7 +548,7 @@ def construir(dados):
         )
     s = deck.slide(
         "Validação real na AWS",
-        "Todo o ciclo rodou em nuvem em 02/12/2026 com um único comando, da criação à limpeza completa",
+        "Todo o ciclo rodou em nuvem com um único comando, da criação à limpeza completa",
         notas_aws,
     )
     etapas = [
