@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.6"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -9,16 +11,19 @@ terraform {
 
 provider "aws" {
   region = var.region
+
+  default_tags {
+    tags = {
+      turma   = "eda262"
+      grupo   = "g10"
+      projeto = "engenharia-de-dados"
+    }
+  }
 }
 
 resource "aws_s3_bucket" "state" {
-  bucket = "eda262-g10-terraform-state"
-
-  tags = {
-    turma   = "eda262"
-    grupo   = "g10"
-    projeto = "engenharia-de-dados"
-  }
+  bucket        = "eda262-g10-terraform-state${var.sufixo_bucket}"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_versioning" "state" {
@@ -53,11 +58,5 @@ resource "aws_dynamodb_table" "locks" {
   attribute {
     name = "LockID"
     type = "S"
-  }
-
-  tags = {
-    turma   = "eda262"
-    grupo   = "g10"
-    projeto = "engenharia-de-dados"
   }
 }

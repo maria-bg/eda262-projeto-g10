@@ -16,3 +16,25 @@ dados/
 # Python
 __pycache__/
 *.pyc
+
+# Terraform (Parte 2 e bootstrap)
+terraform.tfstate.d/
+backend.hcl
+*.auto.tfvars
+terraform.tfvars
+!parte-1/terraform.tfvars
+tfplan
+
+# Parte 2: ambiente local e massa gerada
+parte-2/.venv/
+parte-2/dados/
+parte-2/dados-determinismo/
+
+# Evidências AWS geradas por conta (manter só o que a execução real gravar)
+evidencias/aws/sufixo-bucket.txt
+
+# Cola pessoal da defesa individual
+ROTEIRO_DEFESA_INDIVIDUAL.md
+
+# Sistema
+.DS_Store
