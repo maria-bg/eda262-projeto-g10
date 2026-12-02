@@ -6,6 +6,8 @@ from datetime import datetime, timedelta
 
 random.seed(42)
 
+DATA_REFERENCIA = datetime(2026, 11, 30)
+
 CATEGORIAS = ["medicamentos", "higiene", "dermocosmeticos", "vitaminas", "equipamentos"]
 
 PRODUTOS = {
@@ -47,7 +49,7 @@ PRECOS = {
 
 def data_aleatoria():
     dias_atras = random.randint(0, 60)
-    return (datetime.now() - timedelta(days=dias_atras)).strftime("%Y-%m-%d")
+    return (DATA_REFERENCIA - timedelta(days=dias_atras)).strftime("%Y-%m-%d")
 
 
 def gerar_linha_limpa(pedido_id, item_counter):

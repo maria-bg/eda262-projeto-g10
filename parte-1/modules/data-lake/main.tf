@@ -12,6 +12,8 @@ locals {
 resource "aws_s3_bucket" "trusted" {
   bucket = "${local.prefix}-lake-trusted"
 
+  force_destroy = true
+
   tags = local.tags
 }
 
@@ -25,6 +27,8 @@ resource "aws_s3_bucket_public_access_block" "trusted" {
 
 resource "aws_s3_bucket" "athena_results" {
   bucket = "${local.prefix}-athena-results"
+
+  force_destroy = true
 
   tags = local.tags
 }
@@ -41,7 +45,7 @@ resource "aws_s3_bucket_public_access_block" "athena_results" {
 
 resource "aws_glue_catalog_database" "farmacia" {
   name        = "${var.turma}_${var.grupo}_farmacia"
-  description = "Banco de dados do cenário farmácia online — grupo ${var.grupo}"
+  description = "Banco de dados do cenário farmácia online, grupo ${var.grupo}"
 
   tags = local.tags
 }
@@ -53,9 +57,9 @@ resource "aws_glue_catalog_table" "itens_pedido" {
   table_type    = "EXTERNAL_TABLE"
 
   parameters = {
-    "classification"              = "csv"
-    "skip.header.line.count"      = "1"
-    "use.null.for.invalid.data"   = "true"
+    "classification"            = "csv"
+    "skip.header.line.count"    = "1"
+    "use.null.for.invalid.data" = "true"
   }
 
   storage_descriptor {
@@ -134,7 +138,7 @@ resource "aws_glue_catalog_table" "itens_pedido" {
 
 resource "aws_athena_workgroup" "main" {
   name        = "${local.prefix}-workgroup"
-  description = "Workgroup do grupo ${var.grupo} — cenário farmácia online"
+  description = "Workgroup do grupo ${var.grupo}, cenário farmácia online"
 
   configuration {
     enforce_workgroup_configuration    = true

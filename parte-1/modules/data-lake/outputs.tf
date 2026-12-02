@@ -23,11 +23,13 @@ output "query_business" {
   value       = <<-SQL
     SELECT
         categoria,
-        SUM(CAST(quantidade AS DOUBLE) * CAST(preco_unitario AS DOUBLE)) AS receita_total,
-        AVG(CAST(quantidade AS DOUBLE) * CAST(preco_unitario AS DOUBLE)) AS ticket_medio,
-        COUNT(DISTINCT pedido_id)                                        AS total_pedidos
+        SUM(CAST(quantidade AS DOUBLE) * CAST(preco_unitario AS DOUBLE))  AS receita_total,
+        SUM(CAST(quantidade AS DOUBLE) * CAST(preco_unitario AS DOUBLE))
+          / COUNT(DISTINCT pedido_id)                                     AS ticket_medio_por_pedido,
+        COUNT(DISTINCT pedido_id)                                         AS total_pedidos
     FROM "${aws_glue_catalog_database.farmacia.name}"."${aws_glue_catalog_table.itens_pedido.name}"
-    WHERE data_pedido >= DATE_FORMAT(DATE_ADD('day', -30, CURRENT_DATE), '%Y-%m-%d')
+    WHERE data_pedido BETWEEN '${var.data_inicio}' AND '${var.data_referencia}'
+      AND status_pagamento <> 'cancelado'
     GROUP BY categoria
     ORDER BY receita_total DESC;
   SQL
