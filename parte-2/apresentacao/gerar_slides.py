@@ -180,7 +180,7 @@ class Deck:
         self.n += 1
         retangulo(s, 0.75, 0.62, 0.16, 0.16, preenchimento=LARANJA)
         tf = caixa_texto(s, 1.05, 0.38, 11.6, 0.75, ancora=MSO_ANCHOR.MIDDLE)
-        estilo_run(tf.paragraphs[0].add_run(), 30, TEXTO, True)
+        estilo_run(tf.paragraphs[0].add_run(), 32, TEXTO, True)
         tf.paragraphs[0].runs[-1].text = titulo
         linha = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(0.75), Inches(1.28), Inches(12.58), Inches(1.28))
         linha.line.color.rgb = LINHA
@@ -189,7 +189,7 @@ class Deck:
         if rodape:
             r = caixa_texto(s, 0.75, 6.95, 9, 0.35)
             estilo_run(r.paragraphs[0].add_run(), 11, CINZA)
-            r.paragraphs[0].runs[-1].text = "EDA 2026.2 · Grupo 10 · Farmácia online · Parte 2"
+            r.paragraphs[0].runs[-1].text = "Grupo 10 · EDA 2026.2"
             pn = caixa_texto(s, 11.6, 6.95, 1.0, 0.35)
             pn.paragraphs[0].alignment = PP_ALIGN.RIGHT
             estilo_run(pn.paragraphs[0].add_run(), 11, CINZA)
@@ -238,6 +238,49 @@ def grafico_barras(slide, x, y, w, h, categorias, valores, rotulos, cores, maxim
     return ch
 
 
+def card(slide, x, y, w, h, valor, rotulo, cor=TEXTO, tamanho=40, detalhe=None):
+    forma = retangulo(slide, x, y, w, h, preenchimento=FUNDO_SUAVE)
+    linhas = [(valor, tamanho, cor, True), (rotulo, 16, TEXTO, False)]
+    if detalhe:
+        linhas.append((detalhe, 13, CINZA, False))
+    texto_em(forma, linhas)
+    forma.text_frame.paragraphs[1].space_before = Pt(6)
+    return forma
+
+
+def frase(slide, x, y, w, h, texto, tamanho, cor=TEXTO, negrito=False, alinhamento=PP_ALIGN.LEFT, fonte=FONTE):
+    tf = caixa_texto(slide, x, y, w, h)
+    p = tf.paragraphs[0]
+    p.alignment = alinhamento
+    estilo_run(p.add_run(), tamanho, cor, negrito)
+    p.runs[-1].text = texto
+    p.runs[-1].font.name = fonte
+    return tf
+
+
+def tabela_limpa(slide, x, y, w, larguras, linhas, altura_linha, estilo):
+    tabela = slide.shapes.add_table(len(linhas), len(larguras), Inches(x), Inches(y), Inches(w),
+                                    Inches(altura_linha * len(linhas))).table
+    for j, largura in enumerate(larguras):
+        tabela.columns[j].width = Inches(largura)
+    for i, linha in enumerate(linhas):
+        tabela.rows[i].height = Inches(altura_linha)
+        for j, valor in enumerate(linha):
+            celula = tabela.cell(i, j)
+            celula.fill.solid()
+            celula.fill.fore_color.rgb = FUNDO_SUAVE if i == 0 else BRANCO
+            celula.vertical_anchor = MSO_ANCHOR.MIDDLE
+            celula.margin_left = Inches(0.2)
+            p = celula.text_frame.paragraphs[0]
+            tamanho, cor, negrito, alinhamento = estilo(i, j, valor)
+            p.alignment = alinhamento
+            estilo_run(p.add_run(), tamanho, cor, negrito)
+            p.runs[-1].text = valor
+    tabela.first_row = False
+    tabela.horz_banding = False
+    return tabela
+
+
 def construir(dados):
     e = dados["esperado"]
     cl = dados["custo_local"]
@@ -246,229 +289,222 @@ def construir(dados):
     resposta = e["resposta_final"]["linhas"]
     by = dados["bytes"]
     reducao = by["raw"] / by["refined"]
-    deck = Deck()
-
-    s = deck.slide("", "0:00 a 0:10. Apresentar o grupo e a pergunta em uma frase.", rodape=False)
-    for forma in list(s.shapes)[:3]:
-        forma._element.getparent().remove(forma._element)
-    retangulo(s, 0.75, 2.05, 0.22, 0.22, preenchimento=LARANJA)
-    tf = caixa_texto(s, 0.75, 2.45, 11.8, 1.9)
-    estilo_run(tf.paragraphs[0].add_run(), 40, TEXTO, True)
-    tf.paragraphs[0].runs[-1].text = "Farmácia online: receita e ticket médio por categoria nos últimos 30 dias"
-    tf = caixa_texto(s, 0.75, 4.45, 11.8, 0.6)
-    estilo_run(tf.paragraphs[0].add_run(), 22, CINZA)
-    tf.paragraphs[0].runs[-1].text = "Parte 2 (AV2): data lake raw → trusted → refined na AWS, do apply ao destroy"
-    tf = caixa_texto(s, 0.75, 5.7, 11.8, 0.9)
-    estilo_run(tf.paragraphs[0].add_run(), 16, TEXTO, True)
-    tf.paragraphs[0].runs[-1].text = "Grupo 10 · EDA 2026.2 · CESAR School"
-    p = tf.add_paragraph()
-    estilo_run(p.add_run(), 16, CINZA)
-    p.runs[-1].text = "Prof. Carlos Diego · 02/12/2026"
-
-    s = deck.slide("Cenário: qual categoria traz mais receita?",
-                   "0:10 a 0:40. A pergunta é do gestor comercial. Data fixa: qualquer pessoa, em qualquer dia, obtém o mesmo número. "
-                   "A massa é sintética, mas suja de propósito, com os problemas que a AV1 não tratava.")
-    topicos(s, [
-        "Pergunta: quais categorias geraram mais receita nos últimos 30 dias, e qual o **ticket médio** por categoria?",
-        f"Data de referência **fixa {e['data_referencia']}**: período 01/11 a 30/11, sem CURRENT_DATE nem now()",
-        f"Massa determinística (seed {e['seed']}): **{br(e['raw']['linhas'])} linhas** em {e['raw']['arquivos']} CSVs, 60 dias de pedidos",
-        "Sujeira plantada: grafias de categoria, datas DD/MM/AAAA, vírgula decimal, \"null\", quantidade inválida",
-        "Um arquivo **reenviado** (duplicatas) e um lote que chega **10 dias atrasado**",
-    ])
-
-    s = deck.slide("Arquitetura: um módulo Terraform, três camadas",
-                   "0:40 a 1:20. Tudo nasce do terraform apply no workspace prod, com state no S3 e lock no DynamoDB. "
-                   "Schema declarado no IaC, nenhum crawler. Cada camada tem um bucket e um database; o Lake Formation decide quem lê o quê.")
-    camadas = [
-        ("raw", "CSV como chegou", "dt = dia de chegada", CINZA),
-        ("trusted", "Parquet Snappy, limpo", "dt = dia do pedido", CINZA),
-        ("refined", "Parquet, categoria x dia", "dt = dia do pedido", LARANJA),
-    ]
-    xs = [0.75, 4.95, 9.15]
-    for (nome, formato, part, cor), x in zip(camadas, xs):
-        caixa = retangulo(s, x, 1.75, 3.45, 1.55, preenchimento=BRANCO, borda=cor, espessura=2)
-        texto_em(caixa, [(f"eda262-g10-lake-{nome}", 17, TEXTO, True), (formato, 14, CINZA, False), (part, 14, CINZA, False)])
-    for x, rotulo in ((4.2, "Glue job trusted"), (8.4, "Glue job refined")):
-        seta(s, x + 0.02, 2.52, x + 0.73, 2.52)
-        tf = caixa_texto(s, x - 0.35, 3.33, 1.45, 0.6)
-        tf.paragraphs[0].alignment = PP_ALIGN.CENTER
-        estilo_run(tf.paragraphs[0].add_run(), 12, CINZA)
-        tf.paragraphs[0].runs[-1].text = rotulo
-    faixas = [
-        ("Glue Data Catalog", "3 databases, schema no Terraform, partition projection, sem crawler"),
-        ("Lake Formation", "engenharia lê tudo · analista: trusted sem cliente_id + refined · negocio: só refined"),
-        ("Athena", "um workgroup por perfil, com teto de bytes por consulta (1 GiB, 100 MiB, 10 MiB)"),
-        ("Terraform", "módulo lake-farmacia · backend S3 + DynamoDB · workspace prod · tags turma, grupo, projeto"),
-    ]
-    for i, (nome, desc) in enumerate(faixas):
-        y = 4.0 + i * 0.68
-        faixa = retangulo(s, 0.75, y, 11.85, 0.56, preenchimento=FUNDO_SUAVE)
-        tf = faixa.text_frame
-        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-        tf.margin_left = Inches(0.2)
-        p = tf.paragraphs[0]
-        p.alignment = PP_ALIGN.LEFT
-        estilo_run(p.add_run(), 15, TEXTO, True)
-        p.runs[-1].text = f"{nome}   "
-        estilo_run(p.add_run(), 15, CINZA)
-        p.runs[-1].text = desc
-
-    if dados["resultado_aws"]:
-        status = f"verifica.sh na AWS: **{dados['resultado_aws'][0]} PASSA, {dados['resultado_aws'][1]} FALHA** (critérios 0 a 12)"
-    else:
-        status = ("verifica.sh na AWS: [PENDENTE MEDIÇÃO AWS] (conta da turma fora do ar); "
-                  f"validação local **{dados['passa_local'][0]}/{int(dados['passa_local'][0]) + int(dados['passa_local'][1])} PASSA** e simulação **13/13**")
+    part = dados["particoes"]
+    anti = dados["antiprova"]
     rc = dados["recursos"]
     real = bool(dados["resultado_aws"] and rc["apply"] and rc["destroy"])
-    notas_demo = ("1:20 a 2:00. Mostrar a evidência gravada (evidencias/aws/08-verifica.txt e RESUMO.md): apply, a consulta da refined "
-                  "com bytes e custo, o verifica.sh e o destroy. ")
+    deck = Deck()
+
+    s = deck.slide("", "0:00 a 0:10. \"Somos o Grupo 10. Nosso cenário é uma farmácia online: a plataforma responde qual "
+                       "categoria trouxe mais receita nos últimos 30 dias e qual o ticket médio. Na Parte 2, construímos o "
+                       "lake em três camadas na AWS, do apply ao destroy.\" Não gastar mais de 10 segundos aqui.", rodape=False)
+    for forma in list(s.shapes)[:3]:
+        forma._element.getparent().remove(forma._element)
+    retangulo(s, 0.75, 2.2, 0.22, 0.22, preenchimento=LARANJA)
+    frase(s, 0.75, 2.6, 11.8, 1.0, "Farmácia online", 54, negrito=True)
+    frase(s, 0.75, 3.65, 11.8, 0.7, "Receita e ticket médio por categoria, últimos 30 dias", 26, CINZA)
+    tf = frase(s, 0.75, 5.6, 11.8, 0.45, "Grupo 10 · EDA 2026.2 · CESAR School", 16, negrito=True)
+    p = tf.add_paragraph()
+    estilo_run(p.add_run(), 16, CINZA)
+    p.runs[-1].text = "Parte 2 (AV2) · Prof. Carlos Diego · 02/12/2026"
+
+    s = deck.slide("Cenário",
+                   "0:10 a 0:40. A pergunta é do gestor comercial: quais categorias geraram mais receita nos últimos 30 "
+                   f"dias, e qual o ticket médio por categoria. Data de referência fixa {e['data_referencia']} (período 01/11 a "
+                   "30/11), sem CURRENT_DATE nem now(): qualquer pessoa, em qualquer dia, obtém o mesmo número. Na AV1 o "
+                   f"resultado mudava conforme o dia. Massa determinística (seed {e['seed']}): {br(e['raw']['linhas'])} linhas "
+                   f"em {e['raw']['arquivos']} CSVs, 60 dias de pedidos. Suja de propósito: grafias de categoria, datas "
+                   "DD/MM/AAAA, vírgula decimal, \"null\", quantidade inválida, um arquivo reenviado (duplicatas) e um lote "
+                   "que chega 10 dias atrasado. Por que tão grande: com as 386 linhas da AV1 tudo cai no mínimo de 10 MB do "
+                   "Athena e não dá para medir ganho de Parquet e partição.")
+    frase(s, 0.75, 1.75, 11.8, 1.3, "Qual categoria traz mais receita e qual o ticket médio, nos últimos 30 dias?",
+          32, negrito=True)
+    retangulo(s, 0.75, 3.25, 1.2, 0.06, preenchimento=LARANJA)
+    for (valor, rotulo, detalhe), x in zip([
+        ("30/11/2026", "data de referência fixa", "sem CURRENT_DATE"),
+        (br(e["raw"]["linhas"]), "linhas em 60 dias", "massa determinística"),
+        ("suja", "de propósito", "reenvio + lote 10 dias atrasado"),
+    ], (0.75, 4.75, 8.75)):
+        card(s, x, 3.85, 3.85, 2.55, valor, rotulo, tamanho=36, detalhe=detalhe)
+
+    s = deck.slide("Arquitetura",
+                   "0:40 a 1:20. Tudo nasce de um terraform apply do módulo lake-farmacia, no workspace prod, com o state "
+                   "num bucket S3 e lock no DynamoDB (criados pelo bootstrap/, que tem state local fora do Git). Três "
+                   "buckets, um por camada. raw: CSV como chegou, particionado por dia de chegada. O job Glue trusted limpa "
+                   "e grava Parquet Snappy particionado por dia do pedido. O job Glue refined agrega por categoria x dia. "
+                   "Schema declarado no Terraform (aws_glue_catalog_table), sem crawler, com partition projection. O Lake "
+                   "Formation decide quem lê o quê; cada perfil tem seu workgroup no Athena com teto de bytes (engenharia "
+                   "1 GiB, analista 100 MiB, negocio 10 MiB). Tags turma, grupo e projeto via default_tags.")
+    for (nome, formato, cor), x in zip([("raw", "CSV", CINZA), ("trusted", "Parquet", CINZA), ("refined", "Parquet", LARANJA)],
+                                       (0.75, 4.95, 9.15)):
+        caixa = retangulo(s, x, 1.95, 3.45, 1.7, preenchimento=BRANCO, borda=cor, espessura=2.5)
+        texto_em(caixa, [(nome, 30, TEXTO, True), (formato, 18, CINZA, False)])
+    for x in (4.2, 8.4):
+        seta(s, x + 0.08, 2.8, x + 0.67, 2.8)
+        frase(s, x - 0.2, 3.0, 1.15, 0.4, "Glue", 14, CINZA, alinhamento=PP_ALIGN.CENTER)
+    for (titulo, detalhe), x in zip([
+        ("Terraform", "módulo + workspace prod"),
+        ("Backend", "S3 + DynamoDB lock"),
+        ("Lake Formation", "acesso por perfil"),
+        ("Athena", "teto de bytes"),
+    ], (0.75, 3.75, 6.75, 9.75)):
+        forma = retangulo(s, x, 4.45, 2.85, 1.6, preenchimento=FUNDO_SUAVE)
+        texto_em(forma, [(titulo, 20, TEXTO, True), (detalhe, 15, CINZA, False)])
+
+    notas_demo = ("1:20 a 2:00. Não rodar ao vivo: o ciclo leva uns 25 minutos. Mostrar a evidência gravada "
+                  "(evidencias/aws/RESUMO.md e 08-verifica.txt), que o guia aceita. Um comando faz tudo: bootstrap, "
+                  "apply, carga da raw, carga diária 2x, refined, backfill 2x, consultas por perfil, verifica.sh, destroy "
+                  "e verifica.sh --pos-destroy. ")
     if real:
-        notas_demo += ("Rodamos em 02/12/2026 numa conta AWS alternativa, porque a conta da turma estava fora do ar "
-                       "(InvalidClientTokenId). Por isso os buckets têm o sufixo -298003: os nomes do guia ainda pertencem à conta antiga. "
-                       "Todo o resto está entregue e gravado em evidencias/aws/.")
-    s = deck.slide("Demo: do zero ao destroy com um comando", notas_demo)
-    cmd = retangulo(s, 0.75, 1.7, 11.85, 0.75, preenchimento=FUNDO_SUAVE)
-    texto_em(cmd, [("./parte-2/executar-tudo-e-coletar-evidencias.sh", 20, TEXTO, True)], alinhamento=PP_ALIGN.LEFT)
-    cmd.text_frame.margin_left = Inches(0.3)
-    for run in cmd.text_frame.paragraphs[0].runs:
-        run.font.name = "Courier New"
+        notas_demo += (f"Apply: {rc['apply']} recursos no workspace prod + {rc['boot_apply']} do bootstrap. Consulta da "
+                       f"refined como negocio: {br(by['refined'])} bytes lidos, US$ 0,0000524 (mínimo de 10 MB do Athena). "
+                       "Acesso negado provado: negocio na trusted e analista em cliente_id são RECUSADOS. "
+                       f"verifica.sh: {dados['resultado_aws'][0]} PASSA, {dados['resultado_aws'][1]} FALHA (critérios 0 a 12). "
+                       f"Destroy: {rc['destroy']}/{rc['apply']} + {rc['boot_destroy']} do bootstrap; --pos-destroy PASSA, 0 órfãos. "
+                       "Rodamos em 02/12/2026 numa conta AWS alternativa, porque a conta da turma estava fora do ar "
+                       "(InvalidClientTokenId). Por isso os buckets têm o sufixo -298003: os nomes do guia ainda pertencem "
+                       "à conta antiga. Antes validamos localmente (17/17) e numa AWS simulada (13/13); a AWS real deu as "
+                       "mesmas contagens.")
+    s = deck.slide("Demo: um comando, do apply ao destroy", notas_demo)
+    cmd = retangulo(s, 0.75, 1.7, 11.85, 0.8, preenchimento=TEXTO)
+    texto_em(cmd, [("$ ./parte-2/executar-tudo-e-coletar-evidencias.sh", 20, BRANCO, False)], alinhamento=PP_ALIGN.LEFT)
+    cmd.text_frame.margin_left = Inches(0.35)
+    cmd.text_frame.paragraphs[0].runs[0].font.name = "Courier New"
     if real:
-        etapas = f"Apply: **{rc['apply']} recursos** (workspace prod) + {rc['boot_apply']} do bootstrap → carga → jobs 2x → backfill 2x → consultas"
-        final = (f"Destroy: **{rc['destroy']}/{rc['apply']} + {rc['boot_destroy']}** do bootstrap; --pos-destroy "
-                 f"{'**PASSA**, **0 órfãos**' if dados['pos_destroy_ok'] else 'FALHA'}")
+        cartoes = [
+            (f"{rc['apply']} + {rc['boot_apply']}", "recursos no apply", "workspace prod + bootstrap", TEXTO),
+            (f"{br(by['refined'])} B", "consulta no Athena", "US$ 0,0000524", TEXTO),
+            (f"{dados['resultado_aws'][0]}/{int(dados['resultado_aws'][0]) + int(dados['resultado_aws'][1])}",
+             "verifica.sh PASSA", "acesso negado provado", LARANJA),
+            (f"{rc['destroy']}/{rc['apply']} + {rc['boot_destroy']}", "destroy",
+             "0 órfãos" if dados["pos_destroy_ok"] else "pós-destroy FALHA", TEXTO),
+        ]
     else:
-        etapas = "Bootstrap → apply (workspace prod) → carga da raw → jobs 2x → backfill 2x → consultas → destroy"
-        final = "Tudo gravado em evidencias/aws/ e os números AWS entram sozinhos no DECISOES.md"
-    topicos(s, [
-        etapas,
-        f"Consulta da refined como **negocio**: {br(by['refined'])} bytes lidos{dados['sufixo_bytes']}, US$ 0,0000524 (mínimo de 10 MB)",
-        "Acesso negado provado: negocio na trusted e analista em cliente_id são **RECUSADOS**",
-        status,
-        final,
-    ], y=2.75, h=4.0, tamanho=18, espaco=12)
+        cartoes = [("PENDENTE", "execução AWS", "", TEXTO)] * 4
+    for (valor, rotulo, detalhe, cor), x in zip(cartoes, (0.75, 3.75, 6.75, 9.75)):
+        card(s, x, 2.95, 2.85, 2.9, valor, rotulo, cor=cor, tamanho=36, detalhe=detalhe)
+    frase(s, 0.75, 6.15, 11.85, 0.4, "Execução real na AWS · 02/12/2026 · evidencias/aws/", 14, CINZA)
 
-    s = deck.slide(f"Limpeza: {br(e['raw']['linhas'])} linhas viram {br(tf_['linhas'])} itens",
-                   "2:00 a 2:30. Era o principal erro da AV1: o CSV ia direto para a trusted. Agora o job Glue limpa, e a conta fecha. "
-                   "Datas em formato brasileiro são convertidas, não descartadas.")
+    descartes = cd["descartes"]["preco_invalido"] + cd["descartes"]["quantidade_invalida"]
+    s = deck.slide(f"Limpeza: {br(e['raw']['linhas'])} → {br(tf_['linhas'])} itens",
+                   "2:00 a 2:30. Era o principal erro da AV1: o CSV bruto ia direto para a trusted. Agora o job Glue limpa: "
+                   "18.223 categorias com grafia diferente viram 5 com lower(trim()); 12.387 datas DD/MM/AAAA convertidas, "
+                   f"nenhuma descartada; {br(descartes)} linhas com preço ou quantidade inválidos descartadas "
+                   f"({br(cd['descartes']['preco_invalido'])} + {br(cd['descartes']['quantidade_invalida'])}); "
+                   f"{br(cd['duplicatas_removidas'])} duplicatas removidas por item_id (arquivo reenviado e repetição), "
+                   "primeira chegada vence. Cancelados ficam na trusted e saem da receita: "
+                   f"{br(tf_['pct_pedidos_cancelados'], 2)}% dos pedidos. Resultado: {br(tf_['linhas'])} itens = "
+                   f"{br(tf_['linhas'])} item_id distintos, {br(tf_['pedidos_distintos'])} pedidos, 0 pedidos em duas datas.")
     topicos(s, [
-        "**18.223** categorias com grafia diferente → lower(trim()): **5** categorias",
-        "**12.387** datas DD/MM/AAAA convertidas, **0** descartadas",
-        f"**{br(cd['descartes']['preco_invalido'] + cd['descartes']['quantidade_invalida'])}** linhas com preço ou quantidade inválidos descartadas",
-        f"**{br(cd['duplicatas_removidas'])}** duplicatas removidas por item_id (arquivo reenviado e repetição)",
-        f"Cancelados ficam na trusted e **saem da receita**: {br(tf_['pct_pedidos_cancelados'], 2)}% dos pedidos",
-    ], w=7.6)
-    caixa = retangulo(s, 8.85, 1.85, 3.75, 3.6, preenchimento=FUNDO_SUAVE)
-    texto_em(caixa, [(br(tf_["linhas"]), 40, LARANJA, True), ("itens na trusted", 16, TEXTO, False),
-                     (f"= {br(tf_['linhas'])} item_id distintos", 14, CINZA, False),
-                     (f"{br(tf_['pedidos_distintos'])} pedidos, 0 em duas datas", 14, CINZA, False)])
+        "**18.223** categorias normalizadas",
+        "**12.387** datas BR convertidas",
+        f"**{br(descartes)}** linhas inválidas descartadas",
+        f"**{br(cd['duplicatas_removidas'])}** duplicatas removidas",
+        "Cancelados **fora da receita**",
+    ], y=1.95, w=7.2, tamanho=24, espaco=18)
+    card(s, 8.6, 1.95, 4.0, 4.0, br(tf_["linhas"]), "itens na trusted", cor=LARANJA, tamanho=48,
+         detalhe="1 linha por item_id")
 
-    s = deck.slide("Resposta: dermocosméticos lidera a receita",
-                   "2:30 a 3:00. Receita sem cancelados. Ticket = receita dividida por pedidos distintos. "
-                   "A mesma resposta sai da raw, da trusted e da refined, e bate com a verdade do gerador.")
     cats = [NOMES_CATEGORIA.get(l["categoria"], l["categoria"]) for l in resposta]
     receitas = [float(l["receita_30d"]) for l in resposta]
-    grafico_barras(s, 0.6, 1.55, 7.2, 5.2, cats, receitas,
-                   [f"R$ {br(v / 1e6, 2)} mi" for v in receitas],
-                   [LARANJA] + [CINZA_CLARO] * 4, maximo=max(receitas) * 1.3)
     eq = next(l for l in resposta if l["categoria"] == "equipamentos")
     med = next(l for l in resposta if l["categoria"] == "medicamentos")
-    topicos(s, [
-        f"Receita de 30 dias: **R$ {br(sum(receitas) / 1e6, 2)} mi**, sem cancelados",
-        f"Maior ticket: equipamentos, **R$ {br(float(eq['ticket_medio_pedido']), 2)}** por pedido",
-        f"Medicamentos: mais pedidos ({br(med['pedidos_30d'])}), ticket de R$ {br(float(med['ticket_medio_pedido']), 2)}",
-        "Ticket **por pedido**; a AV1 calculava por item (8% a 26% menor)",
-        "Mesma resposta nas 3 camadas",
-    ], x=8.0, y=1.9, w=4.7, tamanho=16, espaco=12)
+    s = deck.slide("Resposta: dermocosméticos lidera",
+                   "2:30 a 3:00. Receita de 30 dias sem cancelados: "
+                   f"R$ {br(sum(receitas) / 1e6, 2)} mi no total; dermocosméticos R$ 3,11 mi. Maior ticket: equipamentos, "
+                   f"R$ {br(float(eq['ticket_medio_pedido']), 2)} por pedido (poucos itens caros). Medicamentos tem mais "
+                   f"pedidos ({br(med['pedidos_30d'])}), mas ticket de R$ {br(float(med['ticket_medio_pedido']), 2)}. "
+                   "Ticket = SUM(receita) / COUNT(DISTINCT pedido_id). A AV1 fazia AVG(quantidade * preço), média por item, "
+                   "que dava de 8% a 26% menos (medicamentos R$ 33,46 em vez de R$ 45,20). A mesma resposta sai da raw, da "
+                   "trusted e da refined, e bate com a verdade do gerador.")
+    grafico_barras(s, 0.6, 1.55, 7.6, 5.2, cats, receitas,
+                   [f"R$ {br(v / 1e6, 2)} mi" for v in receitas],
+                   [LARANJA] + [CINZA_CLARO] * 4, maximo=max(receitas) * 1.3)
+    card(s, 8.6, 1.75, 4.0, 2.3, f"R$ {br(float(eq['ticket_medio_pedido']), 2)}", "maior ticket por pedido",
+         tamanho=36, detalhe="equipamentos")
+    card(s, 8.6, 4.3, 4.0, 2.3, "8% a 26%", "menor na AV1", tamanho=36, detalhe="ticket por item, não por pedido")
 
-    s = deck.slide(f"Custo: a mesma pergunta lê {br(reducao, 1)}x menos na refined",
-                   "3:00 a 3:30. A meta de bytes está declarada no Terraform e o verifica.sh compara com o DataScannedInBytes. "
-                   "Parquet lê só as colunas usadas; a partição por dia do pedido lê só 30 de 60 dias; a refined já vem agregada.")
-    grafico_barras(s, 0.6, 1.55, 7.0, 4.6, ["raw (CSV)", "trusted (Parquet)", "refined (Parquet)"],
+    s = deck.slide(f"Custo: refined lê {br(reducao, 1)}x menos",
+                   "3:00 a 3:30. A mesma pergunta, medida no Athena real (DataScannedInBytes): "
+                   f"{br(by['raw'] / 1e6, 1)} MB na raw, {br(by['trusted'])} B na trusted e {br(by['refined'])} B na refined. "
+                   "Três motivos: Parquet lê só as colunas usadas, a partição por dia do pedido lê só 30 de 60 dias, e a "
+                   "refined já vem agregada. Meta declarada no Terraform: refined ≤ 128 KiB (131.072 B) e trusted ≤ 3 MiB; "
+                   "o verifica.sh compara com o número real. Pior caso da refined (30 arquivos inteiros): 69.203 B, ainda "
+                   f"dentro da meta. CSV {br(cl['armazenamento']['raw_csv_bytes'] / 2**20, 1)} MiB vira Parquet "
+                   f"{br(cl['armazenamento']['trusted_parquet_bytes'] / 2**20, 1)} MiB. Em dinheiro, trusted e refined caem "
+                   "no mínimo de 10 MB (US$ 0,0000524); a diferença cresce com o histórico. Workgroup negocio barra "
+                   "consultas acima de 10 MiB.")
+    grafico_barras(s, 0.6, 1.55, 7.6, 4.55, ["raw (CSV)", "trusted (Parquet)", "refined (Parquet)"],
                    [by["raw"], by["trusted"], by["refined"]],
                    [f"{br(by['raw'] / 1e6, 1)} MB", f"{br(by['trusted'] / 1e6, 2)} MB", f"{br(by['refined'] / 1e3, 1)} KB"],
                    [CINZA_CLARO, CINZA_CLARO, LARANJA], maximo=by["raw"] * 1.35)
-    tf = caixa_texto(s, 0.75, 6.25, 7.0, 0.5)
-    estilo_run(tf.paragraphs[0].add_run(), 11, CINZA)
-    tf.paragraphs[0].runs[-1].text = f"Fonte: {dados['fonte_bytes']}."
-    topicos(s, [
-        "Meta da refined: **≤ 128 KiB** por consulta",
-        "Meta da trusted: **≤ 3 MiB**",
-        f"CSV {br(cl['armazenamento']['raw_csv_bytes'] / 2**20, 1)} MiB → Parquet {br(cl['armazenamento']['trusted_parquet_bytes'] / 2**20, 1)} MiB (**{br(cl['armazenamento']['compressao_trusted_vs_raw'], 1)}x**)",
-        "Partição por dia do pedido: lê **30 de 60** dias",
-        "Workgroup negocio barra consultas acima de **10 MiB**",
-    ], x=7.9, y=1.9, w=4.8, tamanho=16, espaco=12)
+    frase(s, 0.75, 6.25, 7.4, 0.35, f"Fonte: {dados['fonte_bytes']}", 12, CINZA)
+    card(s, 8.6, 1.75, 4.0, 2.3, f"{br(reducao, 1)}x", "menos bytes lidos", cor=LARANJA, tamanho=44,
+         detalhe="raw → refined")
+    card(s, 8.6, 4.3, 4.0, 2.3, "≤ 128 KiB", "meta cumprida", tamanho=36, detalhe="declarada no Terraform")
 
-    part = dados["particoes"]
-    anti = dados["antiprova"]
-    s = deck.slide("Idempotência e backfill: rodar de novo não muda nada",
-                   "3:30 a 4:05. Overwrite dinâmico troca só as partições escritas e a dedup por item_id garante uma linha por item. "
-                   "A antiprova com append mostra o que aconteceria sem isso. O backfill recupera o lote atrasado sem tocar nas outras partições.")
-    topicos(s, [
-        "Overwrite dinâmico por partição dt + dedup por item_id (primeira chegada vence)",
-        f"Carga diária 2x: **{br(cd['linhas_gravadas_neste_run'])} = {br(cd['linhas_gravadas_neste_run'])}**; com append: {br(anti['linhas_apos_execucao_2'])} (antiprova)",
-        f"Janela de atraso de **{e['janela_atraso_dias']} dias**: lote de 27/11 entra; lote de 20/11 ({br(cd['fora_da_janela'])} linhas) espera o backfill",
-        f"backfill.sh 2026-11-20: **{br(part['linhas_antes'])} → {br(part['linhas_depois'])}** itens, 2x com o mesmo resultado",
-        f"**{part['particoes_com_arquivos_identicos_sha256']} de {part['particoes_total'] - 1}** outras partições idênticas (SHA-256); receita +R$ 89.943,60",
-    ])
+    s = deck.slide("Idempotência e backfill",
+                   "3:30 a 4:05. Overwrite com partitionOverwriteMode = dynamic troca só as partições escritas, e a dedup "
+                   "por item_id deixa uma linha por item. Duas cargas diárias: "
+                   f"{br(cd['linhas_gravadas_neste_run'])} = {br(cd['linhas_gravadas_neste_run'])}; antiprova em append: "
+                   f"{br(anti['linhas_apos_execucao_2'])}. Janela de atraso de {e['janela_atraso_dias']} dias: o lote de 27/11 "
+                   f"entra sozinho; o de 20/11 ({br(cd['fora_da_janela'])} linhas, 10 dias de atraso) fica de fora. "
+                   f"backfill.sh 2026-11-20 recupera o dia: {br(part['linhas_antes'])} → {br(part['linhas_depois'])} itens, "
+                   "2x com o mesmo resultado. "
+                   f"{part['particoes_com_arquivos_identicos_sha256']} de {part['particoes_total'] - 1} outras partições "
+                   "idênticas (SHA-256); receita +R$ 89.943,60. Job bookmark desligado de propósito.")
+    for (valor, rotulo, detalhe, cor), x in zip([
+        (f"{br(cd['linhas_gravadas_neste_run'])}", "na 1ª e na 2ª execução", f"append daria {br(anti['linhas_apos_execucao_2'])}", TEXTO),
+        (f"{br(part['linhas_antes'])} → {br(part['linhas_depois'])}", "backfill de 20/11", "lote 10 dias atrasado", LARANJA),
+        (f"{part['particoes_com_arquivos_identicos_sha256']}/{part['particoes_total'] - 1}", "partições intactas", "SHA-256 idêntico", TEXTO),
+    ], (0.75, 4.75, 8.75)):
+        card(s, x, 1.95, 3.85, 3.4, valor, rotulo, cor=cor, tamanho=36, detalhe=detalhe)
+    frase(s, 0.75, 5.75, 11.85, 0.5, f"Overwrite dinâmico · dedup por item_id · janela de {e['janela_atraso_dias']} dias",
+          18, CINZA, alinhamento=PP_ALIGN.CENTER)
 
-    s = deck.slide("Governança: cada perfil vê só a sua camada",
-                   "4:05 a 4:35. IAM_ALLOWED_PRINCIPALS revogado: sem grant do Lake Formation, ninguém lê. "
-                   "O verifica.sh assume cada papel e prova o acesso permitido e o negado.")
-    linhas_tabela = [
-        ("Perfil", "raw", "trusted", "refined", "teto"),
-        ("engenharia", "lê", "lê", "lê", "1 GiB"),
-        ("analista", "negado", "sem cliente_id", "lê", "100 MiB"),
-        ("negocio", "negado", "negado", "lê", "10 MiB"),
-    ]
-    tabela = s.shapes.add_table(4, 5, Inches(0.75), Inches(1.75), Inches(11.85), Inches(2.6)).table
-    larguras = [2.6, 2.2, 2.85, 2.2, 2.0]
-    for j, w in enumerate(larguras):
-        tabela.columns[j].width = Inches(w)
-    for i, linha in enumerate(linhas_tabela):
-        for j, valor in enumerate(linha):
-            celula = tabela.cell(i, j)
-            celula.fill.solid()
-            celula.fill.fore_color.rgb = FUNDO_SUAVE if i == 0 else BRANCO
-            celula.vertical_anchor = MSO_ANCHOR.MIDDLE
-            p = celula.text_frame.paragraphs[0]
-            p.alignment = PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER
-            cor = LARANJA if valor == "sem cliente_id" else (CINZA if valor == "negado" else TEXTO)
-            estilo_run(p.add_run(), 17, cor, i == 0 or j == 0 or valor == "sem cliente_id")
-            p.runs[-1].text = valor
-    tabela.first_row = False
-    tabela.horz_banding = False
-    topicos(s, [
-        "IAM_ALLOWED_PRINCIPALS **revogado** nos 3 databases; buckets registrados no Lake Formation",
-        "cliente_id é o único dado pessoal: o analista rastreia pedido e item, mas não o cliente",
-        "Prova no verifica.sh: acesso **permitido e negado** para cada perfil",
-    ], y=4.65, h=2.2, tamanho=17, espaco=10)
+    s = deck.slide("Governança: cada perfil vê só o seu",
+                   "4:05 a 4:35. IAM_ALLOWED_PRINCIPALS revogado nos 3 databases e buckets registrados no Lake Formation: "
+                   "sem grant explícito, ninguém lê. engenharia lê tudo; analista lê a trusted sem cliente_id (único dado "
+                   "pessoal, via excluded_column_names) e a refined; negocio só a refined. Cada perfil usa o próprio "
+                   "workgroup, com teto de bytes: engenharia 1 GiB, analista 100 MiB, negocio 10 MiB. O verifica.sh "
+                   "(critério 10) assume cada papel e prova o acesso permitido e o negado.")
 
-    s = deck.slide("Decisões de engenharia, cada uma com número",
-                   "4:35 a 5:00. Fechar com a tabela. Cada linha está detalhada no DECISOES.md com a medição.")
-    decisoes = [
-        ("Decisão", "Escolha", "Número medido"),
-        ("Grão", "item (trusted); categoria x dia (refined)", f"{br(tf_['linhas'])} → 300 linhas"),
-        ("Chave", "item_id (dedup); pedido_id (ticket)", f"{br(cd['duplicatas_removidas'])} duplicatas removidas"),
-        ("Partição", "dt = dia do pedido, projection", "30 de 60 partições lidas"),
-        ("Formato", "Parquet Snappy, decimal", f"{br(cl['armazenamento']['compressao_trusted_vs_raw'], 1)}x menor que o CSV"),
-        ("Custo", "meta ≤ 128 KiB na refined", f"{br(by['refined'])} B ({br(reducao, 1)}x menos)"),
-        ("Atraso", "janela de 3 dias + backfill", f"+{br(part['linhas_recuperadas_fora_da_janela'])} itens recuperados"),
-    ]
-    tabela = s.shapes.add_table(len(decisoes), 3, Inches(0.75), Inches(1.7), Inches(11.85), Inches(4.9)).table
-    for j, w in enumerate([2.2, 5.45, 4.2]):
-        tabela.columns[j].width = Inches(w)
-    for i, linha in enumerate(decisoes):
-        for j, valor in enumerate(linha):
-            celula = tabela.cell(i, j)
-            celula.fill.solid()
-            celula.fill.fore_color.rgb = FUNDO_SUAVE if i == 0 else BRANCO
-            celula.vertical_anchor = MSO_ANCHOR.MIDDLE
-            p = celula.text_frame.paragraphs[0]
-            cor = TEXTO
-            estilo_run(p.add_run(), 17, cor, i == 0 or j != 1)
-            p.runs[-1].text = valor
-    tabela.first_row = False
-    tabela.horz_banding = False
+    def estilo_governanca(i, j, valor):
+        cor = LARANJA if valor == "sem cliente_id" else (CINZA_CLARO if valor == "negado" else TEXTO)
+        return 22, cor, i == 0 or j == 0 or valor == "sem cliente_id", PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER
+
+    tabela_limpa(s, 0.75, 1.85, 11.85, [3.15, 2.9, 2.9, 2.9], [
+        ("Perfil", "raw", "trusted", "refined"),
+        ("engenharia", "lê", "lê", "lê"),
+        ("analista", "negado", "sem cliente_id", "lê"),
+        ("negocio", "negado", "negado", "lê"),
+    ], 0.85, estilo_governanca)
+    frase(s, 0.75, 5.6, 11.85, 0.5, "Permitido e negado provados no verifica.sh", 18, CINZA, alinhamento=PP_ALIGN.CENTER)
+
+    s = deck.slide("Decisões, cada uma com número",
+                   "4:35 a 5:00. Fechar com a tabela; cada linha está detalhada no DECISOES.md. Grão: item na trusted, "
+                   f"categoria x dia na refined ({br(tf_['linhas'])} → 300 linhas). Chave: item_id para dedup, pedido_id para o "
+                   f"ticket ({br(cd['duplicatas_removidas'])} duplicatas). Partição: dt = dia do pedido, com projection (30 de "
+                   "60 lidas). Formato: Parquet Snappy com decimal "
+                   f"({br(cl['armazenamento']['compressao_trusted_vs_raw'], 1)}x menor que o CSV). Custo: meta ≤ 128 KiB "
+                   f"na refined ({br(by['refined'])} B, {br(reducao, 1)}x menos). Atraso: janela de 3 dias + backfill "
+                   f"(+{br(part['linhas_recuperadas_fora_da_janela'])} itens). Se estiver atrasado: \"cada decisão tem "
+                   "número medido, na tabela e no DECISOES.md\". Obrigado.")
+
+    def estilo_decisoes(i, j, valor):
+        if i == 0:
+            return 18, CINZA, True, PP_ALIGN.LEFT
+        return 20, TEXTO, j != 1, PP_ALIGN.LEFT
+
+    tabela_limpa(s, 0.75, 1.65, 11.85, [2.6, 5.0, 4.25], [
+        ("Decisão", "Escolha", "Número"),
+        ("Grão", "item · categoria x dia", f"{br(tf_['linhas'])} → 300"),
+        ("Chave", "item_id", f"{br(cd['duplicatas_removidas'])} duplicatas"),
+        ("Partição", "dia do pedido", "30 de 60 lidas"),
+        ("Formato", "Parquet Snappy", f"{br(cl['armazenamento']['compressao_trusted_vs_raw'], 1)}x menor"),
+        ("Custo", "meta ≤ 128 KiB", f"{br(by['refined'])} B"),
+        ("Atraso", "janela 3 dias + backfill", f"+{br(part['linhas_recuperadas_fora_da_janela'])} itens"),
+    ], 0.66, estilo_decisoes)
     return deck.prs
 
 
